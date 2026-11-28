@@ -321,7 +321,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
 
-			controladora->GenerarPeny(60, 320, 50, 50);
+			controladora->GenerarNPC(300, 260, 30, 50, 20);
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -350,6 +350,8 @@ namespace AlgoritmosProyectoFinal2 {
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
+
+			controladora->GenerarNPC(300, 260, 40, 70, 20);
 
 			controladora->AgregarCerca1(40, 300, 60, 60);
 			controladora->AgregarCerca2(40, 340, 60, 60);
@@ -794,6 +796,8 @@ protected private:
 		Bitmap^ bmpCono2;
 		Bitmap^ bmpCerca1;
 		Bitmap^ bmpCerca2;
+		Bitmap^ bmpPeterPorker;
+		Bitmap^ bmpSpiderNoir;
 
 		NovelaVisual^ novela;
 		MiguelOhara* miguel;
@@ -1378,6 +1382,8 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 		bmpCono2 = gcnew Bitmap("Imagenes/Conos4.png");
 		bmpCerca1 = gcnew Bitmap("Imagenes/Cerca1.png");
 		bmpCerca2 = gcnew Bitmap("Imagenes/Cerca2.png");
+		bmpPeterPorker = gcnew Bitmap("Imagenes/PeterPorker.png");
+		bmpSpiderNoir = gcnew Bitmap("Imagenes/SpiderNoir.png");
 
 		miguel = new MiguelOhara(100, 300, 64, 64, 100, 20, 20, 100, 100, 0, "Miguel", 'S', 1, 1);
 		IrASala(16, 100, 300);
@@ -1517,6 +1523,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer11->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego11->Width * 1.0, pnlJuego11->Height * 1.0);
 		miguel->Dibujar(buffer11->Graphics, bmpMiguel);
 		DibujarDebug(buffer11->Graphics, pnlJuego11);
+		controladora->DibujarNPC(buffer11->Graphics, bmpPeterPorker);
+		controladora->ActualizarNPC(miguel);
 		controladora->DibujarSolidos(buffer11->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		buffer11->Render(gr11);
 	}
@@ -1525,6 +1533,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer12->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego12->Width * 1.0, pnlJuego12->Height * 1.0);
 		miguel->Dibujar(buffer12->Graphics, bmpMiguel);
 		DibujarDebug(buffer12->Graphics, pnlJuego12);
+		controladora->DibujarNPC(buffer12->Graphics, bmpSpiderNoir);
+		controladora->ActualizarNPC(miguel);
 		controladora->DibujarSolidos(buffer12->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		buffer12->Render(gr12);
 	}

@@ -16,6 +16,7 @@
 #include "Mancha.h"
 #include "Muro.h"
 #include "PlacaPresion.h"
+#include "NPC.h"
 
 using namespace std;
 
@@ -40,6 +41,7 @@ private:
     vector<PlacaPresion*> placas;
     vector<Muro*> Conos1;
     vector<Muro*> Conos2;
+    NPC* npc;
     int contadorProyectiles;
     int intervaloProyectiles;
     int invulnerabilidad = 0;
@@ -53,6 +55,7 @@ public:
         intervaloProyectiles = 60;
         srand((unsigned)time(NULL));
         jefeColisionando = false;
+        npc = nullptr;
     }
     ~Controladora() {
         LimpiarObstaculos();
@@ -133,8 +136,13 @@ public:
             }
         }
 
+        if (npc != nullptr && rectPersonaje.IntersectsWith(npc->GetObstaculo()->CrearRectangle())) {
+            return true;
+        }
+
         return false;
     }
+
     void LimpiarObstaculos() {
         for (int i = 0; i < obstaculos.size(); i++) {
             delete obstaculos[i];
@@ -210,12 +218,10 @@ public:
 
             if (!jefeColisionando) {
 
-                // Spider Punk recibe daño
                 protagonista->SetVida(
                     max(0.0f, protagonista->GetVida() - 10)
                 );
 
-                // Spider Punk se teletransporta
                 protagonista->SetPX(70);
                 protagonista->SetPY(540);
 
@@ -283,6 +289,8 @@ public:
             delete Cerca2[i];
         }
         Cerca2.clear();
+
+        LimpiarNPC();
     }
     void AgregarConos1(int x, int y, int ancho, int alto) {
         Conos1.push_back(new Muro(x, y, 0, ancho, alto, true));
@@ -383,6 +391,31 @@ public:
         for (int i = 0; i < cofres.size(); i++)
             if (cofres[i]->Colisionar(p)) return cofres[i];
         return nullptr;
+    }
+
+   // ======
+   // NPC
+   // ======
+
+    void GenerarNPC(int x, int y, int ancho, int alto, int radio) {
+        LimpiarNPC();
+        npc = new NPC(x, y, ancho, alto, radio);
+    }
+    void DibujarNPC(Graphics^ g, Bitmap^ bmp) {
+        if (npc == nullptr) return;
+        npc->Dibujar(g, bmp);
+        npc->DibujarAviso(g);
+    }
+    void DibujarHitboxNPC(Graphics^ g) {
+        if (npc != nullptr) npc->DibujarHitbox(g);
+    }
+    bool ActualizarNPC(Protagonista* p) {
+        return npc != nullptr && npc->Actualizar(p);
+    }
+    NPC* GetNPC() { return npc; }
+    void LimpiarNPC() {
+        delete npc;
+        npc = nullptr;
     }
 
     // =========
