@@ -6,7 +6,7 @@
 #include "Gwen.h"
 #include "EnemigoPerseguidor.h"
 
-#define DANO_ENEMIGO 20   // vida que quita un enemigo al tocar a Miles (igual que DANO_CARRO en la persecucion)
+#define DANO_ENEMIGO 20   // vida que quita un enemigo
 
 namespace AlgoritmosProyectoFinal2 {
 
@@ -17,9 +17,6 @@ namespace AlgoritmosProyectoFinal2 {
 	using namespace System::Data;
 	using namespace System::Drawing;
 
-	/// <summary>
-	/// Resumen de NivelMiles
-	/// </summary>
 	public ref class NivelMiles : public System::Windows::Forms::Form
 	{
 	public:
@@ -127,7 +124,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(140, 450, 0, 30, 1220 - 140);
 			controladora->GenerarObstaculo(610, 270, 0, 480 - 270, 1220 - 610);
 
-			controladora->GenerarPuerta(1200, 0, 60, 840, 3, 60, 340); 
+			controladora->GenerarPuerta(1200, 0, 60, 840, 3, 60, 340);
 			controladora->GenerarPlaca(948, 200, 54, 66, false, 1106, 502, 83, 104);
 		}
 		//bool PuedeEntrarSala(int sala) {
@@ -148,13 +145,13 @@ namespace AlgoritmosProyectoFinal2 {
 			case 4: CargarNivel3(); break;
 			case 5: CargarNivel4(); break;
 			}
-			if (sala != 1) {  
+			if (sala != 1) {
 				if (gwen->GetPersigue()) {
 					gwen->SetX(px); gwen->SetY(py); gwen->SetExsistencia(true);
 				}
 				miles->SetPX(px);
 				miles->SetPY(py);
-				xEntrada = px; 
+				xEntrada = px;
 				yEntrada = py;
 			}
 		}
@@ -171,6 +168,7 @@ namespace AlgoritmosProyectoFinal2 {
 		}
 		void PonerInvisibleTodo() {
 			DetenerPersecucion();
+			pnlNarrar->Visible = false;
 			pnlPersecusion->Visible = false;
 			pnlJuego1->Visible = false;
 			pnlJuego2->Visible = false;
@@ -205,9 +203,10 @@ namespace AlgoritmosProyectoFinal2 {
 	private:
 		int salaActual = 2;
 		bool modoDebug = false;
+		bool narrandoIntro = false;   // true mientras dura la narracion inicial (pnlNarrar visible)
 		bool teclaA = false, teclaD = false, teclaW = false, teclaS = false;
 		char ultimaDir = ' ';
-		int animMiles = 0;             
+		int animMiles = 0;
 		int xEntrada = 350, yEntrada = 50;
 
 		Graphics^ grperse;
@@ -216,18 +215,21 @@ namespace AlgoritmosProyectoFinal2 {
 		Graphics^ gr3;
 		Graphics^ gr4;
 		Graphics^ grp;
+		Graphics^ grn;
 		BufferedGraphicsContext^ spaceperse;
 		BufferedGraphicsContext^ space1;
 		BufferedGraphicsContext^ space2;
 		BufferedGraphicsContext^ space3;
 		BufferedGraphicsContext^ space4;
 		BufferedGraphicsContext^ spacep;
+		BufferedGraphicsContext^ spacen;
 		BufferedGraphics^ bufferperse;
 		BufferedGraphics^ buffer1;
 		BufferedGraphics^ buffer2;
 		BufferedGraphics^ buffer3;
 		BufferedGraphics^ buffer4;
 		BufferedGraphics^ bufferp;
+		BufferedGraphics^ buffern;
 		Bitmap^ bmpPeny;
 		Bitmap^ bmpEnemigo;
 		Bitmap^ bmpPanelControl;
@@ -253,7 +255,10 @@ namespace AlgoritmosProyectoFinal2 {
 		NovelaVisual^ novela;
 		// --- nivel de persecucion ---
 		ControladoraPersecucion* perse;
-		cli::array<Bitmap^>^ bmpCarros;
+		Bitmap^ bmpCarro1;
+		Bitmap^ bmpCarro2;
+		Bitmap^ bmpCarro3;
+		Bitmap^ bmpCarro4;
 		Bitmap^ bmpFondoPerse;
 		System::Drawing::Font^ fuenteTituloPerse;
 		System::Drawing::Font^ fuenteTextoPerse;
@@ -279,6 +284,8 @@ namespace AlgoritmosProyectoFinal2 {
 	private: System::Windows::Forms::Button^ btnNivel2;
 	private: System::Windows::Forms::Button^ btnNivel1;
 	private: System::Windows::Forms::Timer^ timerPersecucion;
+	private: System::Windows::Forms::Panel^ pnlNarrar;
+
 
 	private: System::Windows::Forms::Timer^ timerMovimiento;
 #pragma region Windows Form Designer generated code
@@ -307,6 +314,7 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->pnlPersecusion = (gcnew System::Windows::Forms::Panel());
 			   this->btnNivel1 = (gcnew System::Windows::Forms::Button());
 			   this->timerPersecucion = (gcnew System::Windows::Forms::Timer(this->components));
+			   this->pnlNarrar = (gcnew System::Windows::Forms::Panel());
 			   this->pnlTexto->SuspendLayout();
 			   this->pnlDeControl->SuspendLayout();
 			   this->SuspendLayout();
@@ -526,6 +534,15 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->timerPersecucion->Interval = 30;
 			   this->timerPersecucion->Tick += gcnew System::EventHandler(this, &NivelMiles::timerPersecucion_Tick);
 			   // 
+			   // pnlNarrar
+			   // 
+			   this->pnlNarrar->BackColor = System::Drawing::SystemColors::ActiveCaptionText;
+			   this->pnlNarrar->Location = System::Drawing::Point(8, 100);
+			   this->pnlNarrar->Name = L"pnlNarrar";
+			   this->pnlNarrar->Size = System::Drawing::Size(1215, 682);
+			   this->pnlNarrar->TabIndex = 12;
+			   this->pnlNarrar->Visible = false;
+			   // 
 			   // NivelMiles
 			   // 
 			   this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -537,6 +554,7 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->Controls->Add(this->btnNivel3);
 			   this->Controls->Add(this->btnNivel2);
 			   this->Controls->Add(this->btnNivel1);
+			   this->Controls->Add(this->pnlNarrar);
 			   this->Controls->Add(this->pnlJuego1);
 			   this->Controls->Add(this->pnlJuego4);
 			   this->Controls->Add(this->pnlPersecusion);
@@ -591,6 +609,10 @@ namespace AlgoritmosProyectoFinal2 {
 		spaceperse = BufferedGraphicsManager::Current;
 		bufferperse = spaceperse->Allocate(grperse, pnlPersecusion->ClientRectangle);
 
+		grn = pnlNarrar->CreateGraphics();
+		spacen = BufferedGraphicsManager::Current;
+		buffern = spacen->Allocate(grn, pnlNarrar->ClientRectangle);
+
 		gr1 = pnlJuego1->CreateGraphics();
 		space1 = BufferedGraphicsManager::Current;
 		buffer1 = space1->Allocate(gr1, pnlJuego1->ClientRectangle);
@@ -632,12 +654,16 @@ namespace AlgoritmosProyectoFinal2 {
 		enemigo2 = new EnemigoPerseguidor(400, 400, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		enemigo3 = new EnemigoPerseguidor(210, 220, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		novela = gcnew NovelaVisual(pnlTexto);
-		novela->Iniciar(3);
+		novela->Iniciar(19);
 		IrASala(1, 350, 50);
+		narrandoIntro = true;
+		pnlNarrar->Visible = true;   // solo durante la narracion; se oculta en timerJuego_Tick
+		pnlNarrar->BringToFront();
+		pnlTexto->BringToFront();    // el texto de la narracion queda encima de la ilustracion
 	}
 	private: void AnimarMiles() {
 		animMiles++;
-		int espera = 6;                             
+		int espera = 6;
 		if (miles->GetCaminando()) espera = 3;
 		if (animMiles >= espera) {
 			animMiles = 0;
@@ -655,13 +681,13 @@ namespace AlgoritmosProyectoFinal2 {
 		IrASala(salaActual, xEntrada, yEntrada);
 	}
 	private: void ActualizarEnemigo(EnemigoPerseguidor* enemigo) {
-		if (!miles->GetInvisibilidad()) { 
+		if (!miles->GetInvisibilidad()) {
 			enemigo->Perseguir(miles, controladora->GetObstaculos());
 		}
 		System::Drawing::Rectangle hitboxMiles = miles->CrearRectangle();
 		hitboxMiles.Inflate(-10, -6);
 		if (enemigo->GetExistencia() && enemigo->CrearRectangle().IntersectsWith(hitboxMiles)) {
-			miles->RecibirDanio(DANO_ENEMIGO);  
+			miles->RecibirDanio(DANO_ENEMIGO);
 		}
 		if (miles->GetVida() <= 0) ReiniciarSala();
 	}
@@ -679,6 +705,17 @@ namespace AlgoritmosProyectoFinal2 {
 			bufferp->Render(grp);
 			miles->ActualizarEstados();
 		}
+
+		if (narrandoIntro && !dialogo) {   // termino la narracion: se destapa la persecucion
+			narrandoIntro = false;
+			pnlNarrar->Visible = false;
+		}
+		if (pnlNarrar->Visible == true) {
+			buffern->Graphics->Clear(Color::Black);
+			// TODO: dibujar aqui la ilustracion de la narracion
+			buffern->Render(grn);
+		}
+
 		if (!persecucionActiva) AnimarMiles();
 
 		if (pnlJuego1->Visible == true) {
@@ -906,12 +943,14 @@ namespace AlgoritmosProyectoFinal2 {
 		bmpMiguel = gcnew Bitmap("Imagenes/MiguelOhara.png");
 
 		// sprites de los coches (todos miran a la derecha en el png: se voltean para que vengan de frente)
-		bmpCarros = gcnew cli::array<Bitmap^>(4);
-		bmpCarros[0] = gcnew Bitmap("Imagenes/AutoAmarillo.png");
-		bmpCarros[1] = gcnew Bitmap("Imagenes/CamionetaAzul.png");
-		bmpCarros[2] = gcnew Bitmap("Imagenes/CamionetaVerde.png");
-		bmpCarros[3] = gcnew Bitmap("Imagenes/AutoOxidado.png");
-		for (int i = 0; i < 4; i++) bmpCarros[i]->RotateFlip(RotateFlipType::RotateNoneFlipX);
+		bmpCarro1 = gcnew Bitmap("Imagenes/AutoAmarillo.png");
+		bmpCarro2 = gcnew Bitmap("Imagenes/CamionetaAzul.png");
+		bmpCarro3 = gcnew Bitmap("Imagenes/CamionetaVerde.png");
+		bmpCarro4 = gcnew Bitmap("Imagenes/AutoOxidado.png");
+		bmpCarro1->RotateFlip(RotateFlipType::RotateNoneFlipX);
+		bmpCarro2->RotateFlip(RotateFlipType::RotateNoneFlipX);
+		bmpCarro3->RotateFlip(RotateFlipType::RotateNoneFlipX);
+		bmpCarro4->RotateFlip(RotateFlipType::RotateNoneFlipX);
 
 		// el mapa largo se escala UNA sola vez al alto del panel (asi el scroll es barato y sin costuras)
 		int anchoEsc = (int)(bmpMapaPersecusion->Width * (double)pnlPersecusion->Height / bmpMapaPersecusion->Height);
@@ -925,10 +964,8 @@ namespace AlgoritmosProyectoFinal2 {
 		fuenteTextoPerse = gcnew System::Drawing::Font("Comic Sans MS", 14.0f, FontStyle::Regular);
 
 		perse = new ControladoraPersecucion();
-		timerPersecucion = gcnew System::Windows::Forms::Timer();
-		timerPersecucion->Interval = MS_POR_FRAME;
+		timerPersecucion->Interval = MS_POR_FRAME;   // el timer ya se crea en InitializeComponent
 		timerPersecucion->Enabled = false;
-		timerPersecucion->Tick += gcnew System::EventHandler(this, &NivelMiles::timerPersecucion_Tick);
 	}
 	private: void IniciarPersecucion() {
 		SoltarTeclas();
@@ -975,7 +1012,7 @@ namespace AlgoritmosProyectoFinal2 {
 		}
 
 		Graphics^ g = bufferperse->Graphics;
-		perse->Dibujar(g, bmpFondoPerse, bmpCarros, bmpMiguel, miles, bmpMiles);
+		perse->Dibujar(g, bmpFondoPerse, bmpCarro1, bmpCarro2, bmpCarro3, bmpCarro4, bmpMiguel, miles, bmpMiles);
 		if (modoDebug) {
 			perse->DibujarHitboxes(g, miles);
 			DibujarDebug(g, pnlPersecusion);

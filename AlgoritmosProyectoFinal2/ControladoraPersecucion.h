@@ -209,20 +209,30 @@ public:
 			g->DrawImage(fondo, Rectangle(w1, 0, AP - w1, HP), 0, 0, AP - w1, HP, GraphicsUnit::Pixel);
 		}
 	}
-	void Dibujar(Graphics^ g, Bitmap^ fondo, cli::array<Bitmap^>^ bmpCarros, Bitmap^ bmpMiguel, Protagonista* miles, Bitmap^ bmpMiles) {
+	void Dibujar(Graphics^ g, Bitmap^ fondo, Bitmap^ bmpcarro1, Bitmap^ bmpcarro2, Bitmap^ bmpcarro3, Bitmap^ bmpcarro4, Bitmap^ bmpMiguel, Protagonista* miles, Bitmap^ bmpMiles) {
 		DibujarFondo(g, fondo);
 		int pies = miles->GetPY() + 48;
 		// 1) coches que quedan "detras" de Miles (su suelo esta mas arriba)
 		for (int i = 0; i < (int)carros.size(); i++)
 			if (carros[i]->GetY() + carros[i]->GetAlto() * 0.8 <= pies)
-				carros[i]->Dibujar(g, bmpCarros[carros[i]->GetTipo()]);
+				switch (carros[i]->GetTipo()) {
+				case 0: carros[i]->Dibujar(g, bmpcarro1); break;
+				case 1: carros[i]->Dibujar(g, bmpcarro2); break;
+				case 2: carros[i]->Dibujar(g, bmpcarro3); break;
+				case 3: carros[i]->Dibujar(g, bmpcarro4); break;
+				}
 		// 2) Miguel y Miles (Miles parpadea un momento despues de un golpe)
 		miguel->Dibujar(g, bmpMiguel);
 		if (!(parpadeo > 0 && (parpadeo / 3) % 2 == 0)) miles->Dibujar(g, bmpMiles);
 		// 3) coches que pasan "delante" de Miles
 		for (int i = 0; i < (int)carros.size(); i++)
 			if (carros[i]->GetY() + carros[i]->GetAlto() * 0.8 > pies)
-				carros[i]->Dibujar(g, bmpCarros[carros[i]->GetTipo()]);
+				switch (carros[i]->GetTipo()) {
+				case 0: carros[i]->Dibujar(g, bmpcarro1); break;
+				case 1: carros[i]->Dibujar(g, bmpcarro2); break;
+				case 2: carros[i]->Dibujar(g, bmpcarro3); break;
+				case 3: carros[i]->Dibujar(g, bmpcarro4); break;
+				}
 	}
 	void DibujarHitboxes(Graphics^ g, Protagonista* miles) {
 		for (int k = 0; k <= NUM_CARRILES; k++)

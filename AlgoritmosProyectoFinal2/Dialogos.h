@@ -27,6 +27,9 @@ namespace AlgoritmosProyectoFinal2 {
 		int visibles;
 		double acum;
 		int esperaAuto;
+		int parteIntro;                 // escena 19: en que parte va (0 = contexto, 1 = canon, 2 = Miles con Spot)
+		int elencoDesde, elencoHasta;   // narrador: que personajes del elenco se muestran en esta linea
+		int anchoElenco;                // ancho que ocupan esos retratos
 		bool activo;
 		bool acelerado;
 		String^ textoEnvuelto;
@@ -64,6 +67,7 @@ namespace AlgoritmosProyectoFinal2 {
 			autoAvance = false; pausaAuto = 1500;
 			nombreActual = ""; textoActual = ""; textoEnvuelto = "";
 			perfilActual = 0; izqActual = true; velActual = 40;
+			parteIntro = 0; elencoDesde = 0; elencoHasta = 0; anchoElenco = 0;
 
 			bmpPunk = gcnew Bitmap("Imagenes/SpiderPunk.png");
 			bmpSpot = gcnew Bitmap("Imagenes/Spot.png");
@@ -102,9 +106,11 @@ namespace AlgoritmosProyectoFinal2 {
 		// 6 = Miguel 1 | 7 = Miguel 2 (llamada) | 8 = Miguel final | 9 = Peter Porker | 10 = Pavitr
 		// 11 = Noir | 12 = Spider Woman | 13 = Spot escapa | 14 = Final (todos) | 15 = Final Miles
 		// 16 = Final Miguel | 17 = Final Punk | 18 = Final nivel 3
+		// 19 = Intro completa (narrador contexto + narrador canon + Miles con Spot) | 20 = solo narrador contexto | 21 = solo narrador canon
 		void Iniciar(int numeroEscena) {
 			escena = numeroEscena;
 			indice = 0;
+			parteIntro = 0;
 			if (!CargarLinea()) return;
 			acelerado = false; activo = true;
 
@@ -153,6 +159,22 @@ namespace AlgoritmosProyectoFinal2 {
 		// =====================  LOS DIALOGOS  =====================
 		void Linea(String^ n, int perfil, bool izq, String^ t, int v) {
 			nombreActual = n; perfilActual = perfil; izqActual = izq; textoActual = t->Trim(); velActual = v;
+			elencoDesde = 0; elencoHasta = 0;
+		}
+		// Narrador (perfil 13): sin retrato propio; muestra los personajes del elenco desde..hasta-1 (ver PerfilElenco)
+		void LineaNarrador(String^ t, int v, int desde, int hasta) {
+			nombreActual = "Narrador"; perfilActual = 13; izqActual = true; textoActual = t->Trim(); velActual = v;
+			elencoDesde = desde; elencoHasta = hasta;
+		}
+		// Orden del elenco: 0 Gwen | 1 Spider Punk | 2 Miguel | 3 Miles | 4 Spot
+		int PerfilElenco(int i) {
+			switch (i) {
+			case 0: return 4;
+			case 1: return 3;
+			case 2: return 2;
+			case 3: return 1;
+			default: return 5;
+			}
 		}
 		// Devuelve false cuando ya no hay mas lineas
 		bool CargarLinea() {
@@ -175,6 +197,53 @@ namespace AlgoritmosProyectoFinal2 {
 			case 16: return DialogoFinalMiguel(indice);
 			case 17: return DialogoFinalPunk(indice);
 			case 18: return DialogoFinalNivel3(indice);
+			case 19: return LineaIntroCompleta();
+			case 20: return DialogoNarradorContexto(indice);
+			case 21: return DialogoNarradorCanon(indice);
+			default: return false;
+			}
+		}
+		// ---- Escena 19: encadena narrador (contexto) -> narrador (canon) -> Miles con Spot (escena 3) ----
+		bool LineaDeParteIntro() {
+			if (parteIntro == 0) return DialogoNarradorContexto(indice);
+			if (parteIntro == 1) return DialogoNarradorCanon(indice);
+			return DialogoMilesIntro(indice);
+		}
+		bool LineaIntroCompleta() {
+			bool hay = LineaDeParteIntro();
+			while (!hay && parteIntro < 2) {   // se acabo esta parte: pasa a la siguiente
+				parteIntro++;
+				indice = 0;
+				hay = LineaDeParteIntro();
+			}
+			return hay;
+		}
+		// Narracion 1: contexto. LineaNarrador(texto, velocidad, desde, hasta) -> retratos del elenco que aparecen (0 a 5)
+		bool DialogoNarradorContexto(int n) {
+			switch (n) {
+			case 0:  LineaNarrador("Existen incontables universos, y en cada uno hay alguien con los poderes de una arana", 40, 0, 5); return true;
+			case 1:  LineaNarrador("Juntos forman el Spider-Verso: heroes de todas las dimensiones que se protegen entre si", 40, 0, 5); return true;
+			case 2:  LineaNarrador("Entre ellos estan Gwen Stacy, Miles Morales, Miguel O'hara y Spider Punk", 40, 0, 4); return true;
+			case 3:  LineaNarrador("Pero hubo alguien que jamas quiso ser un heroe: un cientifico llamado Spot", 40, 4, 5); return true;
+			case 4:  LineaNarrador("Un dia, un experimento salio mal y cayo dentro de un reactor multiversal", 40, 4, 5); return true;
+			case 5:  LineaNarrador("Su cuerpo se desgarro entre dimensiones y se convirtio en un monstruo: The Spot", 40, 4, 5); return true;
+			case 6:  LineaNarrador("Y su odio encontro un objetivo: Miles Morales", 40, 3, 5); return true;
+			case 7:  LineaNarrador("No hay una razon noble, ni una venganza justa. Es puro capricho: quiere arruinar la vida de Miles", 40, 3, 5); return true;
+			case 8:  LineaNarrador("Y para lograrlo va a eliminar su universo, empezando por su padre", 50, 3, 5); return true;
+			default: return false;
+			}
+		}
+		// Narracion 2: por que Miguel intenta frenar a Miles
+		bool DialogoNarradorCanon(int n) {
+			switch (n) {
+			case 0:  LineaNarrador("Pero Spot no es el unico que se interpone en el camino de Miles", 40, 2, 4); return true;
+			case 1:  LineaNarrador("Miguel O'hara, guardian del Spider-Verso, tambien intentara detenerlo", 40, 2, 3); return true;
+			case 2:  LineaNarrador("Y no lo hace por crueldad, sino por una regla que sostiene a todos los universos", 40, 2, 3); return true;
+			case 3:  LineaNarrador("En cada realidad hay eventos canonicos: sucesos dolorosos que no pueden cambiarse", 40, 2, 3); return true;
+			case 4:  LineaNarrador("La muerte del padre de Miles es uno de ellos. Es parte del CANON", 50, 3, 4); return true;
+			case 5:  LineaNarrador("Si alguien intenta evitarla, todo el universo de Miles se destruiria", 40, 3, 4); return true;
+			case 6:  LineaNarrador("Por eso Miguel lo perseguira: para impedir que cambie su destino, aunque tenga que detenerlo a la fuerza", 40, 2, 4); return true;
+			case 7:  LineaNarrador("Y Miles no esta dispuesto a aceptarlo", 50, 3, 4); return true;
 			default: return false;
 			}
 		}
@@ -475,7 +544,9 @@ namespace AlgoritmosProyectoFinal2 {
 		void PrepararTexto() {
 			visibles = 0; acum = 0; esperaAuto = 0;
 			int W = panel->ClientSize.Width;
+			anchoElenco = (elencoHasta - elencoDesde) * 54;   // 48 de retrato + 6 de separacion
 			if (perfilActual == 0) { textoEnvuelto = Envolver(textoActual, fuenteTitulo, W - 80.0f); }
+			else if (perfilActual == 13) { textoEnvuelto = Envolver(textoActual, fuenteTexto, W - 64.0f - anchoElenco); }
 			else { textoEnvuelto = Envolver(textoActual, fuenteTexto, W - (MARG + RET + 16) - 24.0f); }
 		}
 		// parte el texto en renglones segun el ancho disponible, palabra por palabra
@@ -540,6 +611,7 @@ namespace AlgoritmosProyectoFinal2 {
 			case 10: return Color::FromArgb(60, 140, 255);
 			case 11: return Color::FromArgb(140, 140, 150);
 			case 12: return Color::FromArgb(255, 200, 40);
+			case 13: return Color::FromArgb(230, 200, 120);
 			default: return Color::FromArgb(255, 128, 0);
 			}
 		}
@@ -586,6 +658,31 @@ namespace AlgoritmosProyectoFinal2 {
 				g->DrawString(visible, fuenteTitulo, brAcento, RectangleF(0.0f, 0.0f, (float)W, (float)H), fmtCentro);
 				delete fmtCentro;
 			}
+			else if (perfilActual == 13) {
+				// narrador: texto a la izquierda y, a la derecha, los retratos de los personajes que aparecen
+				int x0 = 24;
+				int x1 = W - 24 - anchoElenco - 16;
+				int cuantos = elencoHasta - elencoDesde;
+				for (int i = 0; i < cuantos; i++) {
+					int perfil = PerfilElenco(elencoDesde + i);
+					int px = W - 24 - anchoElenco + i * 54;
+					System::Drawing::Rectangle marco = System::Drawing::Rectangle(px, (H - 48) / 2, 48, 48);
+					SolidBrush^ brFondo = gcnew SolidBrush(Color::FromArgb(120, 120, 150));
+					g->FillRectangle(brFondo, marco);
+					Bitmap^ bmp = BmpDe(perfil);
+					if (bmp != nullptr) {
+						g->DrawImage(bmp, marco, System::Drawing::Rectangle(12, 0, 40, 40), GraphicsUnit::Pixel);
+					}
+					Pen^ penRetrato = gcnew Pen(ColorDe(perfil), 2.0f);
+					g->DrawRectangle(penRetrato, marco);
+					delete penRetrato;
+					delete brFondo;
+				}
+				g->DrawString(nombreActual, fuenteNombre, brAcento, (float)x0, 5.0f);
+				g->DrawString(visible, fuenteTexto, brTexto, (float)x0, 32.0f);
+				g->DrawString("Espacio: siguiente  |  Z: rapido  |  X: saltar", fuentePista, brPista,
+					RectangleF((float)x0, 8.0f, (float)(x1 - x0), 18.0f), fmtDer);
+			}
 			else {
 				// retrato
 				int px = izqActual ? MARG : W - MARG - RET;
@@ -611,7 +708,8 @@ namespace AlgoritmosProyectoFinal2 {
 			if (lineaCompleta && ((Environment::TickCount / 400) % 2 == 0)) {
 				int tx = W - 40;
 				int ty = H - 24;
-				if (perfilActual != 0 && !izqActual) tx = W - MARG - RET - 16 - 24;
+				if (perfilActual == 13) tx = W - 24 - anchoElenco - 40;
+				else if (perfilActual != 0 && !izqActual) tx = W - MARG - RET - 16 - 24;
 				for (int i = 0; i < 10; i++) {
 					g->FillRectangle(brAcento, tx + i, ty + i, 16 - 2 * i, 1);
 				}
