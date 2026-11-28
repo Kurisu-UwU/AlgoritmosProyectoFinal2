@@ -22,6 +22,11 @@ public:
         intervaloteletransportacion = intervalo1;
         esquinaActual = -1;
     }
+    void Dibujar(Graphics^ g, Bitmap^ bmp) override {
+        System::Drawing::Rectangle sectionshow = System::Drawing::Rectangle(idX * anchura, idY * altura, anchura, altura);
+        System::Drawing::Rectangle zoom = System::Drawing::Rectangle(x, y, anchura * 1.5, altura * 1.5);
+        g->DrawImage(bmp, zoom, sectionshow, GraphicsUnit::Pixel);
+    }
     void Teletransportar(int anchoMapa, int altoMapa, const vector<Obstaculos*>& obstaculos) {
         int esquinas[4][2] = {
             {15, 420},

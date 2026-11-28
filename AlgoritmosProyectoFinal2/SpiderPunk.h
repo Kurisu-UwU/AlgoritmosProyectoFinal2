@@ -24,7 +24,7 @@ public:
 	~SpiderPunk() {}
 	void DibujarRitmo(Graphics^ g, Bitmap^ bmp) {
 		System::Drawing::Rectangle sectionshow = System::Drawing::Rectangle(idX * ancho, idY * alto, ancho, alto);
-		System::Drawing::Rectangle zoom = System::Drawing::Rectangle(x, y, ancho *1.2, alto *1.2);
+		System::Drawing::Rectangle zoom = System::Drawing::Rectangle(x, y, ancho *1.5, alto *1.5);
 		g->DrawImage(bmp, zoom, sectionshow, GraphicsUnit::Pixel);
 	}
 	void PunkMoverRitmo(Graphics^ g, char i) {
@@ -62,6 +62,6 @@ public:
 		if (idX > 15)idX = 0;
 	}
 	Rectangle CrearRectangle() override {
-		return Rectangle(x, y, ancho * 1.2, alto * 1.2-20);
+		return Rectangle(x, y, ancho * 1.5, alto * 1.5-20);
 	}
 };
