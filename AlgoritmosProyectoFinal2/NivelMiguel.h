@@ -106,6 +106,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarPeny(60, 320, 50, 50);
 
@@ -131,6 +132,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -155,6 +157,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -172,6 +175,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -194,6 +198,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -220,6 +225,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -242,6 +248,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -261,6 +268,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -277,6 +285,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -298,6 +307,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -320,6 +330,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarNPC(300, 260, 30, 50, 20);
 
@@ -347,6 +358,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -366,6 +378,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -380,6 +393,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -401,6 +415,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -425,6 +440,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -451,6 +467,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -465,6 +482,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarPeny(60, 320, 50, 50);
 
@@ -483,6 +501,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -505,6 +524,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -531,6 +551,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -547,6 +568,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
 			controladora->GenerarPuerta(0, 0, 1210, 30, 16, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
@@ -556,6 +579,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -572,6 +596,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -586,6 +611,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -603,6 +629,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -1655,6 +1682,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		DibujarDebug(buffer21->Graphics, pnlJuego21);
 		controladora->DibujarSolidos(buffer21->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego21->Width, pnlJuego21->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer21->Graphics,bmpCono1);
+
 		controladora->DibujarTelarana(buffer21->Graphics, bmpTelarana);
 		buffer21->Render(gr21);
 	}
@@ -1724,6 +1755,9 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 	case Keys::D: teclaD = true; ultimaDir = 'D'; break;
 	case Keys::W: teclaW = true; ultimaDir = 'W'; break;
 	case Keys::S: teclaS = true; ultimaDir = 'S'; break;
+	case Keys::Space:
+		controladora->AtacarEnemigosMiguel(miguel);
+		break;
 	case Keys::F:
 		if (!teclaF) {
 			controladora->DispararMiguel(miguel);
@@ -1736,6 +1770,7 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 		break;
 	default:break;
 	}
+
 	if (controladora->HayColision(miguel)) {
 		miguel->SetPX(xAnterior);
 		miguel->SetPY(yAnterior);
@@ -1753,6 +1788,8 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 		miguel->SetPX(xAnterior);
 		miguel->SetPY(yAnterior);
 	}
+
+
 }
 private: System::Void NivelMiguel_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
 	switch (e->KeyCode) {
