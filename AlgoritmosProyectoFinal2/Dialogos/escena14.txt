@@ -1,0 +1,22 @@
+Miguel O'hara|2|1|40|0|0|Que singnifica esto?
+Miguel O'hara|2|1|40|0|0|Que hacen aqui?
+Miguel O'hara|2|1|50|0|0|Gwen te prohibi venir a este multiverso
+Gwen Stacy|4|1|50|0|0|Hemos llegado a detenerte
+Spider Punk|3|1|40|0|0|Miguel, tienes que reconsiderarlo, puede haber otra forma
+Miguel O'hara|2|1|40|0|0|Otra forma, de que hablan? Lo que se requiere es aceptar el evento canonico
+Miles Morales|1|1|50|0|0|Miguel no los va a escuchar, ya intente razonar
+Miguel O'hara|2|1|50|0|0|...
+Miguel O'hara|2|1|40|0|0|Bien, los oigo, pero sera mejor que tengan una buena propuesta
+Spider Punk|3|1|40|0|0|No vamos a romper el evento canonico
+Spider Punk|3|1|50|0|0|Pero necesitamos que hables con tu padre y renuncie a su puesto
+Miles Morales|1|1|50|0|0|Claro, de esa manera lo salvaremos y no romperemos el evento canonico
+Miguel O'hara|2|1|40|0|0|No confio en ustedes, como se que haran eso, como se que no fracasaran
+Miguel O'hara|2|1|40|0|0|Todo el spider verso estaria en peligro
+Gwen Stacy|4|1|40|0|0|Miles revelara su identidad
+Miles Morales|1|1|40|0|0|Que yo que?
+Spider Punk|3|1|40|0|0|Miles, no sera tan malo como piensas, claro sera incomodo
+Spider Punk|3|1|40|0|0|Esto es para salvar a tu padre, que pase lo que deba pasar
+Miguel O'hara|2|1|40|0|0|De esta manera podran salvarlo y el spider verso estara a salvo
+Gwen Stacy|4|1|40|0|0|No tenemos que sacrificar algo o alguien por un bien mayor
+Spider Punk|3|1|40|0|0|Siempre podemos llegar a un acuerdo
+Miguel O'hara|2|1|40|0|0|Bien, confio en ustedes

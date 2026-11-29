@@ -1,0 +1,21 @@
+|0|0|25|0|0|Anarquia entre los 2 caminos
+|0|0|50|0|0|A ROCKEAR!
+Peny Parker|8|0|40|0|0|Punk! Por fin te encuentro!
+Spider Punk|3|1|40|0|0|... Peny. Que haces aqui?
+Peny Parker|8|0|40|0|0|La maquina de dimensiones se averio y todos quedamos dispersos
+Spider Punk|3|1|40|0|0|Genial... mas problemas
+Peny Parker|8|0|40|0|0|Para reunirnos de nuevo necesitamos reparar el portal
+Peny Parker|8|0|40|0|0|Hay varias herramientas escondidas en unos cofres por esta zona
+Spider Punk|3|1|40|0|0|Herramientas... en cofres?
+Peny Parker|8|0|40|0|0|Si! Pero tienen un seguro musical, tendras que seguir el ritmo para abrirlos
+Spider Punk|3|1|50|0|0|Hmph... suena a trabajo. Pero me gusta el ruido
+Peny Parker|8|0|40|0|0|Cuando las tengas todas podremos reunirnos con los demas. Suerte, Punk!
+Spider Punk|3|1|25|0|0|... Que.... problematico
+Spider Punk|3|1|40|0|0|Bien... tengo cosas pendientes por hacer
+Spider Punk|3|1|50|0|0|... adios
+Gwen Stacy|4|0|50|0|0|Vas a dejarnos justo ahora?!... EN UN MOMENTO COMO ESTE???
+Gwen Stacy|4|0|50|0|0|Tenemos que hablar con miles, el tiene que... entender... que el canon no puede cambiarse...
+Spider Punk|3|1|50|0|0|... Como dije, tengo asuntos pendientes, a no ser que quieras venir conmigo
+Spider Punk|3|1|50|0|0|Vas a tener que encontrar cofres y recolectar tornillos...
+Gwen Stacy|4|0|50|0|0|Tornillos?... bueno.. mas te vale que sea importante...
+Gwen Stacy|4|0|50|0|0|Bueno... sabes donde encontrarme

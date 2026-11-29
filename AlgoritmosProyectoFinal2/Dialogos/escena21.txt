@@ -1,0 +1,8 @@
+Narrador|13|1|40|2|4|Pero Spot no es el unico que se interpone en el camino de Miles
+Narrador|13|1|40|2|3|Miguel O'hara, guardian del Spider-Verso, tambien intentara detenerlo
+Narrador|13|1|40|2|3|Y no lo hace por crueldad, sino por una regla que sostiene a todos los universos
+Narrador|13|1|40|2|3|En cada realidad hay eventos canonicos: sucesos dolorosos que no pueden cambiarse
+Narrador|13|1|50|3|4|La muerte del padre de Miles es uno de ellos. Es parte del CANON
+Narrador|13|1|40|3|4|Si alguien intenta evitarla, todo el universo de Miles se destruiria
+Narrador|13|1|40|2|4|Por eso Miguel lo perseguira: para impedir que cambie su destino, aunque tenga que detenerlo a la fuerza
+Narrador|13|1|50|3|4|Y Miles no esta dispuesto a aceptarlo

@@ -125,6 +125,7 @@
     <ClCompile Include="PantallaPrincipal.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Archivos.h" />
     <ClInclude Include="Carro.h" />
     <ClInclude Include="Cofre.h" />
     <ClInclude Include="Controladora.h" />

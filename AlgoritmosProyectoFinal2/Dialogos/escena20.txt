@@ -1,0 +1,9 @@
+Narrador|13|1|40|0|5|Existen incontables universos, y en cada uno hay alguien con los poderes de una arana
+Narrador|13|1|40|0|5|Juntos forman el Spider-Verso: heroes de todas las dimensiones que se protegen entre si
+Narrador|13|1|40|0|4|Entre ellos estan Gwen Stacy, Miles Morales, Miguel O'hara y Spider Punk
+Narrador|13|1|40|4|5|Pero hubo alguien que jamas quiso ser un heroe: un cientifico llamado Spot
+Narrador|13|1|40|4|5|Un dia, un experimento salio mal y cayo dentro de un reactor multiversal
+Narrador|13|1|40|4|5|Su cuerpo se desgarro entre dimensiones y se convirtio en un monstruo: The Spot
+Narrador|13|1|40|3|5|Y su odio encontro un objetivo: Miles Morales
+Narrador|13|1|40|3|5|No hay una razon noble, ni una venganza justa. Es puro capricho: quiere arruinar la vida de Miles
+Narrador|13|1|50|3|5|Y para lograrlo va a eliminar su universo, empezando por su padre

@@ -1,0 +1,6 @@
+Spider Woman|12|0|40|0|0|Llamada entrante
+Spider Woman|7|0|40|0|0|Hola Miguel, me escuchas?
+Spider Woman|7|0|50|0|0|Paseandome por este lugar me di cuenta de que Miles esta dejando glitches por algunas zonas
+Spider Woman|7|0|50|0|0|Puedes usar esa informacion para localizarlo
+Spider Woman|7|0|50|0|0|Tambien he activado un rastreador que te indicara tu distancia a Miles
+Spider Woman|7|0|50|0|0|Yo buscare por otra zona, mucha suerte
