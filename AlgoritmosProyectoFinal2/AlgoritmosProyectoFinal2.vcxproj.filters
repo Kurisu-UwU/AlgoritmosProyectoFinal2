@@ -155,5 +155,14 @@
     <ClInclude Include="Archivos.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="NivelFinal.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Marcador.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RegistroNombre.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

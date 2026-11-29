@@ -40,27 +40,27 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarPuertas();
 
 			controladora->GenerarObstaculo(0, 0, 0, 223, 300);
-			controladora->GenerarObstaculo(0, 223, 0, 680 - 223, 130);
+			controladora->GenerarObstaculo(0, 223, 0, 680 - 223, 110);
 			controladora->GenerarObstaculo(433, 0, 0, 284, 10);
-			controladora->GenerarObstaculo(887, 0, 0, 255, 40);
-			controladora->GenerarObstaculo(1082, 0, 0, 478, 30);
+			controladora->GenerarObstaculo(887, 0, 0, 255, 925-887);
+			controladora->GenerarObstaculo(1082, 0, 0, 478, 20);
 			controladora->GenerarObstaculo(84, 662, 0, 680 - 662, 1214 - 84);
-			controladora->GenerarObstaculo(249, 224, 0, 320 - 224, 304 - 249);
-			controladora->GenerarObstaculo(397, 453, 0, 552 - 453, 595 - 397);
+			controladora->GenerarObstaculo(249, 224, 0, 280 - 224, 284 - 249);
+			controladora->GenerarObstaculo(430, 455, 0, 552 - 453, 595 - 397);
 			controladora->GenerarObstaculo(473, 405, 0, 465 - 405, 655 - 473);
-			controladora->GenerarObstaculo(218, 455, 0, 506 - 455, 320 - 218);
+			controladora->GenerarObstaculo(218, 455, 0, 506 - 455, 300 - 218);
 			controladora->GenerarObstaculo(254, 387, 0, 80, 10);
 			controladora->GenerarObstaculo(450, 250, 0, 50, 205);
-			controladora->GenerarObstaculo(640, 250, 0, 80, 20);
-			controladora->GenerarObstaculo(1012, 250, 0, 20, 70);
+			//Acontroladora->GenerarObstaculo(640, 250, 0, 80, 20);
+			controladora->GenerarObstaculo(1040, 250, 0, 20, 50);
 			controladora->GenerarObstaculo(841, 250, 0, 284 - 250, 925 - 841);
 			controladora->GenerarObstaculo(841, 392, 0, 478 - 392, 863 - 841);
-			controladora->GenerarObstaculo(841, 284, 0, 333 - 284, 863 - 841);
+			//Dcontroladora->GenerarObstaculo(841, 284, 0, 333 - 284, 863 - 841);
 			controladora->GenerarObstaculo(863, 453, 0, 478 - 453, 1082 - 863);
 			controladora->GenerarObstaculo(0, 0, 0, 20, 1220);
 
 			controladora->GenerarPuerta(1114, 36, 1200 - 1114, 75 - 36, 3, 1100, 550);
-			controladora->GenerarObstaculo(1200, 0, 0, 840, 60);
+			controladora->GenerarObstaculo(1210, 0, 0, 840, 60);
 		}
 		void CargarNivel2() {
 			controladora->LimpiarPuertas();
@@ -76,8 +76,8 @@ namespace AlgoritmosProyectoFinal2 {
 
 			controladora->GenerarObstaculo(157, 0, 0, 250, 1220 - 157);
 			controladora->GenerarObstaculo(0, 420, 0, 680 - 420, 1016);
-			controladora->GenerarObstaculo(1016, 420, 0, 15, 1063 - 1016);
-			controladora->GenerarObstaculo(1142, 420, 0, 15, 1220 - 1142);
+			controladora->GenerarObstaculo(1016, 420, 0, 15, 1040 - 1016);
+			controladora->GenerarObstaculo(1190, 420, 0, 15, 1220 - 1142);
 
 			controladora->GenerarPuerta(0, 10, 1200, 20, 4, 1120, 530);
 		}
@@ -93,17 +93,17 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(0, 662, 0, 680 - 662, 1220);
 
 			controladora->GenerarObstaculo(0, 227, 0, 680 - 227, 340);
-			controladora->GenerarObstaculo(343, 471, 0, 488 - 471, 736 - 343);
+			controladora->GenerarObstaculo(343, 460, 0, 488 - 460, 736 - 343);
 			controladora->GenerarObstaculo(343, 226, 0, 362 - 226, 520 - 343);
 			controladora->GenerarObstaculo(500, 133, 0, 235 - 133, 738 - 500);
-			controladora->GenerarObstaculo(720, 142, 0, 487 - 142, 738 - 720);
+			controladora->GenerarObstaculo(700, 142, 0, 487 - 142, 738 - 700);
 			controladora->GenerarObstaculo(340, 470, 0, 487 - 470, 736 - 340);
 			controladora->GenerarObstaculo(850, 130, 0, 680 - 130, 20);
 			controladora->GenerarObstaculo(850, 220, 0, 490 - 220, 1020 - 850);
 			controladora->GenerarObstaculo(1024, 614, 0, 680 - 614, 1220 - 1024);
 			controladora->GenerarObstaculo(1120, 220, 0, 20, 100);
 			controladora->GenerarObstaculo(1020, 414, 0, 436 - 414, 1096 - 1020);
-			controladora->GenerarObstaculo(1163, 414, 0, 436 - 414, 1220 - 1163);
+			//controladora->GenerarObstaculo(1163, 414, 0, 436 - 414, 1220 - 1163);
 
 			controladora->GenerarPuerta(0, 0, 180, 680, 5, 1050, 60);
 			controladora->GenerarPlaca(595, 305, 54, 70, true, 190, 20, 83, 207);
@@ -637,7 +637,7 @@ namespace AlgoritmosProyectoFinal2 {
 		bmpMapa3 = EscalarFondo("Imagenes/MilesMapa4.png", pnlJuego1->Width, pnlJuego1->Height);
 		bmpMapa4 = EscalarFondo("Imagenes/MilesMapa5.png", pnlJuego1->Width, pnlJuego1->Height);
 		bmpGwen = gcnew Bitmap("Imagenes/Gwen.png");
-		bmpEnemigo = gcnew Bitmap("Imagenes/NotasMusicales1.png");
+		bmpEnemigo = gcnew Bitmap("Imagenes/Robotsito.png");
 		bmpMiles = gcnew Bitmap("Imagenes/MilesMorales.png");
 		bmpPeny = gcnew Bitmap("Imagenes/PenyParker.png");
 		bmpMilesInvisible = CrearVersionTransparente(bmpMiles, 90);
@@ -649,7 +649,7 @@ namespace AlgoritmosProyectoFinal2 {
 		CargarRecursosPersecucion();
 
 		miles = new MilesMorales(350, 50, 64, 64, 100, 4, 4, 100, 100, 0, "Miles", 'S', 1, 1);
-		gwen = new Gwen(532, 128, 4, bmpGwen->Width, bmpGwen->Height, true, 0);
+		gwen = new Gwen(532, 128, 4, 64, 64, true, 0);
 		enemigo1 = new EnemigoPerseguidor(640, 356, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		enemigo2 = new EnemigoPerseguidor(400, 400, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		enemigo3 = new EnemigoPerseguidor(210, 220, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
@@ -668,6 +668,7 @@ namespace AlgoritmosProyectoFinal2 {
 		if (animMiles >= espera) {
 			animMiles = 0;
 			miles->ProtaAnimacion();
+			gwen->ProtaAnimacion();
 		}
 	}
 	private: void DibujarMiles(Graphics^ g) {
@@ -715,9 +716,6 @@ namespace AlgoritmosProyectoFinal2 {
 			// TODO: dibujar aqui la ilustracion de la narracion
 			buffern->Render(grn);
 		}
-
-		if (!persecucionActiva) AnimarMiles();
-
 		if (pnlJuego1->Visible == true) {
 			buffer1->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego1->Width * 1.0, pnlJuego1->Height * 1.0);
 			if (gwen->GetPersigue()) {
@@ -898,7 +896,7 @@ namespace AlgoritmosProyectoFinal2 {
 		}
 	}
 	private: System::Void timerAnimacion_Tick(System::Object^ sender, System::EventArgs^ e) {
-		if (miles != nullptr && persecucionActiva) miles->ProtaAnimacion();   // en las salas la animacion la lleva timerJuego_Tick (AnimarMiles)
+		if (miles != nullptr) AnimarMiles();
 	}
 	private: System::Void lblPersonaje_Click(System::Object^ sender, System::EventArgs^ e) {
 	}

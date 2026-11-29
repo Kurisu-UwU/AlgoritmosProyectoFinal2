@@ -694,7 +694,7 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 
 		lblVida->Text = "Vida: " + punk->getVida();
 		lblPersonaje->Text = "Spider Punk: ";
-		lblPuntaje->Text = "Puntaje: " + 10;
+		lblPuntaje->Text = "Puntaje: " + System::Convert::ToString(puntuaciontotal);
 
 		if (pnlJuego3->Visible == true) {
 			lblSpot->Text = "Vida de Spot: " + controladora->getJefe()->getVida();

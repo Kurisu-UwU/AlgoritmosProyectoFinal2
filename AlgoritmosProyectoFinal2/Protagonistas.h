@@ -121,7 +121,7 @@ public:
 		if (idX > 15) idX = 0;
 	}
 	virtual Rectangle CrearRectangle() {
-		return Rectangle(x, y, ancho, alto);
+		return Rectangle(x, y, ancho*1.5, alto*1.5);
 	}
 	int getVida() {
 		return vida;

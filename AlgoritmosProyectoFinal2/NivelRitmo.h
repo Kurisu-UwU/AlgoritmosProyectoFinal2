@@ -65,7 +65,6 @@ namespace AlgoritmosProyectoFinal2 {
 		ControladoraNivelRitmo* controladora;
 		SpiderPunk* punk;
 		int tiempo = 0;
-		int puntuaciontotal = 0;
 	private: System::Windows::Forms::Label^ label1;
 		   static const int DANO_FALLO = 5;   // vida que se pierde por cada nota fallada (cambia el numero a gusto)
 		void RestarVida(int cantidad) {

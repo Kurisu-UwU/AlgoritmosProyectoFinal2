@@ -21,7 +21,7 @@ public:
         System::Drawing::Rectangle zoom = System::Drawing::Rectangle(x, y, anchura * 1.0, altura * 1.0);
         g->DrawImage(bmp, zoom, sectionshow, GraphicsUnit::Pixel);
     }
-    void Perseguir(Protagonista* protagonista, vector<Obstaculos*> obstaculos) {
+    virtual void Perseguir(Protagonista* protagonista, vector<Obstaculos*> obstaculos) {
         if (!existencia) { return; }
         int movX = 0;
         int movY = 0;
@@ -71,6 +71,6 @@ public:
             existencia = false;
         }
     }
-    Rectangle CrearRectangle() {return Rectangle(x, y, anchura, altura); }
+    Rectangle CrearRectangle() {return Rectangle(x, y, anchura*1.5, altura*1.5); }
     int getVida()  {return vida; }
 };

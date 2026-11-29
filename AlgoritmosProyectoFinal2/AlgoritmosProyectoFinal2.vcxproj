@@ -139,10 +139,16 @@
     <ClInclude Include="Jefe.h" />
     <ClInclude Include="Laser.h" />
     <ClInclude Include="Mancha.h" />
+    <ClInclude Include="Marcador.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="MiguelOhara.h" />
     <ClInclude Include="MilesMorales.h" />
     <ClInclude Include="Muro.h" />
     <ClInclude Include="NivelesRitmo.h" />
+    <ClInclude Include="NivelFinal.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="NivelMiguel.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -171,10 +177,19 @@
     <ClInclude Include="ProyectilHorizontal.h" />
     <ClInclude Include="Prueba.h" />
     <ClInclude Include="Puerta.h" />
+    <ClInclude Include="RegistroNombre.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="SpiderPunk.h" />
     <ClInclude Include="VariablesGlobales.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Marcador.resx">
+      <DependentUpon>Marcador.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NivelFinal.resx">
+      <DependentUpon>NivelFinal.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="NivelMiguel.resx">
       <DependentUpon>NivelMiguel.h</DependentUpon>
     </EmbeddedResource>
@@ -189,6 +204,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="PantallaPrincipal.resx">
       <DependentUpon>PantallaPrincipal.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RegistroNombre.resx">
+      <DependentUpon>RegistroNombre.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

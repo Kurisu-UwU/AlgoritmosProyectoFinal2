@@ -4,11 +4,14 @@
 #include <vector>
 #include <cstdlib>
 
-// cada linea del archivo == linea del dialogo/narracion
-// nombre | perfil | izq(booleano) | velocidad | desde | hasta | texto
-// impotante lo de arriba no vaya a ser que no sepan, sería el colmo noononon muy mal
-
-using namespace std;
+// =====================================================================
+//  DIALOGOS: archivos de texto  (Dialogos/escenaNN.txt)
+//  Cada linea del archivo es una linea de dialogo, con 7 campos separados por |
+//     nombre|perfil|izq|velocidad|desde|hasta|texto
+//  izq = 1 (retrato a la izquierda) o 0 (derecha)
+//  desde/hasta solo los usa el narrador (perfil 13); en las demas lineas van en 0
+//  Guardar los .txt en formato ANSI para que se vean las tildes y la enie
+// =====================================================================
 struct LineaDialogo {
 	string nombre;
 	int perfil;
@@ -17,14 +20,16 @@ struct LineaDialogo {
 	int desde, hasta;
 	string texto;
 };
+
 class ArchivoDialogos {
 private:
 	vector<LineaDialogo> lineas;
-public:
-	// Lee por cada |
+
+	// corta de "linea" el primer campo (hasta el |) y lo devuelve
 	string TomarCampo(string& linea) {
 		int pos = linea.find('|');
 		if (pos < 0) {
+			
 			string todo = linea;
 			linea = "";
 			return todo;
@@ -33,10 +38,12 @@ public:
 		linea = linea.substr(pos + 1);
 		return campo;
 	}
-	// Lee Dialogos/escena(numero).txt completo.
+public:
+	// Lee Dialogos/escenaNN.txt completo. Devuelve false si el archivo no existe.
 	bool Cargar(int numero) {
 		lineas.clear();
-		string ruta = "Dialogos/escena" + to_string(numero) + ".txt";
+		string ruta = "Dialogos/escena";
+		ruta = ruta + to_string(numero) + ".txt";
 
 		ifstream archivo(ruta);
 		if (!archivo.is_open()) return false;
@@ -61,11 +68,17 @@ public:
 	int Cantidad() { return (int)lineas.size(); }
 	LineaDialogo Obtener(int i) { return lineas[i]; }
 };
-//para puntajes
+
+// =====================================================================
+//  PUNTAJES: archivo binario  (puntajes.dat)
+//  Se guardan registros de tamano fijo, uno detras de otro.
+//  No se puede usar String^ ni string dentro: por eso char[20].
+// =====================================================================
 struct RegistroPuntaje {
 	char nombre[20];
 	int puntaje;
 };
+
 // Agrega un registro al final del archivo
 inline void GuardarPuntaje(const char* nombre, int puntaje) {
 	RegistroPuntaje r;
@@ -78,7 +91,8 @@ inline void GuardarPuntaje(const char* nombre, int puntaje) {
 	archivo.write((char*)&r, sizeof(RegistroPuntaje));
 	archivo.close();
 }
-// Lee todos registros
+
+// Lee todos los registros (si el archivo no existe devuelve la lista vacia)
 inline vector<RegistroPuntaje> LeerPuntajes() {
 	vector<RegistroPuntaje> lista;
 	ifstream archivo("puntajes.dat", ios::binary);
@@ -89,6 +103,23 @@ inline vector<RegistroPuntaje> LeerPuntajes() {
 	archivo.close();
 	return lista;
 }
+
+// Igual que LeerPuntajes pero ordenado de mayor a menor (metodo burbuja)
+inline vector<RegistroPuntaje> LeerPuntajesOrdenados() {
+	vector<RegistroPuntaje> lista = LeerPuntajes();
+	int n = (int)lista.size();
+	for (int i = 0; i < n - 1; i++) {
+		for (int j = 0; j < n - 1 - i; j++) {
+			if (lista[j].puntaje < lista[j + 1].puntaje) {
+				RegistroPuntaje aux = lista[j];
+				lista[j] = lista[j + 1];
+				lista[j + 1] = aux;
+			}
+		}
+	}
+	return lista;
+}
+
 // Mayor puntaje guardado (0 si no hay ninguno)
 inline int MejorPuntaje() {
 	vector<RegistroPuntaje> lista = LeerPuntajes();
