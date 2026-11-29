@@ -83,5 +83,17 @@ namespace AlgoritmosProyectoFinal2 {
 			nombreJugador[i] = '\0';
 			this->DialogResult = System::Windows::Forms::DialogResult::OK;
 		}
+	private: System::Void InitializeComponent() {
+		this->SuspendLayout();
+		// 
+		// RegistroNombre
+		// 
+		this->ClientSize = System::Drawing::Size(284, 261);
+		this->Name = L"RegistroNombre";
+		this->Load += gcnew System::EventHandler(this, &RegistroNombre::RegistroNombre_Load);
+		this->ResumeLayout(false);
+	}
+	private: System::Void RegistroNombre_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
 	};
 }

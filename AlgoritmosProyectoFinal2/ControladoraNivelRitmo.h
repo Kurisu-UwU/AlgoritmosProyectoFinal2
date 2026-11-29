@@ -10,17 +10,13 @@ using namespace System::Media;
 
 class ControladoraNivelRitmo {
 private:
-    //vector<Obstaculos*> obstaculos;
-   // vector<Objeto*> objetos;
     vector<Notas*> notas;
     int puntaje = 0;
     int vida = 20;
-    int fallos = 0;   // notas que se escaparon sin tocarse (NivelRitmo lo lee para sonar el "fallo")
+    int fallos = 0;   // notas que se escaparon sin tocarse
 public:
     ControladoraNivelRitmo() {}
     ~ControladoraNivelRitmo() {
-        //LimpiarObstaculos();
-       // LimpiarObjetos();
         LimpiarNotas();
     }
     //vector<Obstaculos*> GetObstaculos() { return obstaculos; }
@@ -70,7 +66,7 @@ public:
     // =========================
     // METODOS DE OBJETOS
     // =========================
-    // Devuelve: 0 = no habia ninguna nota al alcance, 1 = acierto, 2 = tecla equivocada
+    // 0 = no habia, 1 = acierto, 2 = tecla equivocada
     int GolpearNota(Rectangle hitboxPunk, char tecla) {
         SoundPlayer^ pum; // Claude IA  // el ^ "hat" es un tipo de puntero/vector del CRL.net / no necesita de un delete[]
         SoundPlayer^ pam;
@@ -106,43 +102,12 @@ public:
         }
         return resultado;
     }
-
     // Devuelve cuantas notas se escaparon desde la ultima vez que se llamo y reinicia el contador
     int ConsumirFallos() {
         int f = fallos;
         fallos = 0;
         return f;
     }
-
-    /*void DibujarTeclas(Graphics^ g, System::Drawing::Font^ fuente, System::Drawing::StringFormat^ formato) {
-        for (int i = 0; i < (int)notas.size(); i++) {
-            if (!notas[i]->GetVivo()) continue;
-            System::String^ letra;
-            switch (notas[i]->GetTipo()) {
-            case 0: letra = "B"; break;
-            case 1: letra = "N"; break;
-            default: letra = "M"; break;
-            }
-            Rectangle r = notas[i]->GetRectangulo();
-            System::Drawing::RectangleF cuadro((float)r.X, (float)r.Y, (float)r.Width, (float)r.Height);
-            System::Drawing::RectangleF sombra(cuadro.X + 2.0f, cuadro.Y + 2.0f, cuadro.Width, cuadro.Height);
-            g->DrawString(letra, fuente, System::Drawing::Brushes::Black, sombra, formato);
-            g->DrawString(letra, fuente, System::Drawing::Brushes::White, cuadro, formato);
-        }
-    }
-    */
-    /*void LimpiarObjetos() {
-        for (int i = 0; i < objetos.size(); i++) {
-            delete objetos[i];
-        }
-        objetos.clear();
-    }
-    void LimpiarObstaculos() {
-        for (int i = 0; i < obstaculos.size(); i++) {
-            delete obstaculos[i];
-        }
-        obstaculos.clear();
-    }*/
     void LimpiarNotas() {
         for (int i = 0; i < notas.size(); i++) {
             delete notas[i];

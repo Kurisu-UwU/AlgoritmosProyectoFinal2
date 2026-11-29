@@ -123,7 +123,7 @@ public:
 		if (hayOxidado && tipo != 3) return;     
 
 		int ancho = AnchoTipo(tipo), alto = AltoTipo(tipo);
-		int velocidad = (tipo == 3) ? VEL_CARRETERA : VelocidadCarril(carril);   // el oxidado se ve "parado"
+		int velocidad = (tipo == 3) ? VEL_CARRETERA : VelocidadCarril(carril);
 		int y = CARRETERA_Y + carril * CARRIL_ALTO + CARRIL_ALTO / 2 - alto / 2;
 		carros.push_back(new Carro(ANCHO_PANEL + 10, y, velocidad, alto, ancho, tipo, carril));
 		ultimoCarril = carril;
@@ -183,7 +183,6 @@ public:
 		animMiguel++;
 		if (animMiguel % 3 == 0) miguel->ProtaAnimacion();
 	}
-	// ---------- datos para el HUD ----------
 	int GetEstado() { return estado; }
 	int GetLejania(Protagonista* miles) {          // distancia Miguel-Miles en "metros"
 		int hueco = miles->GetPX() - ((int)mx + 40);
@@ -196,7 +195,7 @@ public:
 		return (restantes * MS_POR_FRAME + 999) / 1000;
 	}
 	// ---------- dibujo ----------
-	void DibujarFondo(Graphics^ g, Bitmap^ fondo) {   // fondo ya escalado al alto del panel
+	void DibujarFondo(Graphics^ g, Bitmap^ fondo) {
 		int AP = ANCHO_PANEL, HP = ALTO_PANEL;
 		int total = fondo->Width;
 		int desde = scroll % total;
@@ -212,7 +211,7 @@ public:
 	void Dibujar(Graphics^ g, Bitmap^ fondo, Bitmap^ bmpcarro1, Bitmap^ bmpcarro2, Bitmap^ bmpcarro3, Bitmap^ bmpcarro4, Bitmap^ bmpMiguel, Protagonista* miles, Bitmap^ bmpMiles) {
 		DibujarFondo(g, fondo);
 		int pies = miles->GetPY() + 48;
-		// 1) coches que quedan "detras" de Miles (su suelo esta mas arriba)
+		// coches que quedan "detras" de Miles
 		for (int i = 0; i < (int)carros.size(); i++)
 			if (carros[i]->GetY() + carros[i]->GetAlto() * 0.8 <= pies)
 				switch (carros[i]->GetTipo()) {
@@ -221,10 +220,10 @@ public:
 				case 2: carros[i]->Dibujar(g, bmpcarro3); break;
 				case 3: carros[i]->Dibujar(g, bmpcarro4); break;
 				}
-		// 2) Miguel y Miles (Miles parpadea un momento despues de un golpe)
+		//miles parpadea
 		miguel->Dibujar(g, bmpMiguel);
 		if (!(parpadeo > 0 && (parpadeo / 3) % 2 == 0)) miles->Dibujar(g, bmpMiles);
-		// 3) coches que pasan "delante" de Miles
+		// coches que pasan "delante" de Miles
 		for (int i = 0; i < (int)carros.size(); i++)
 			if (carros[i]->GetY() + carros[i]->GetAlto() * 0.8 > pies)
 				switch (carros[i]->GetTipo()) {

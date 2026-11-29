@@ -3,6 +3,7 @@
 #include "Controladora.h"
 #include "NivelRitmo.h"
 #include "Dialogos.h"
+#include "PantallaResultado.h"
 namespace AlgoritmosProyectoFinal2 {
 
 	using namespace System;
@@ -73,10 +74,10 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarMancha(20, 450, 50, 50);
 			controladora->AgregarMancha(20, 520, 50, 50);
 			controladora->AgregarMancha(20, 590, 50, 50);
-		
+
 			if (!dialogoSpotMostrado && novela != nullptr) {
-				dialogoSpotMostrado = true;  
-				novela->Iniciar(2);           
+				dialogoSpotMostrado = true;
+				novela->Iniciar(2);
 			}
 		}
 		bool CofreAbierto(int id) {
@@ -135,21 +136,40 @@ namespace AlgoritmosProyectoFinal2 {
 			g->FillRectangle(Brushes::Black, 0, 0, 430, 20);
 			g->DrawString(info, SystemFonts::DefaultFont, Brushes::Lime, 4.0f, 4.0f);
 		}
+		// Muestra la pantalla de victoria / derrota.
+		void TerminarNivel(bool gano) {
+			timerJuego->Enabled = false;
+			SoltarTeclas();
+			String^ texto;
+			if (gano) texto = "Derrotaste a Spot! Nivel completado.";
+			else texto = "Spot te derroto. Intentalo de nuevo!";
+			PantallaResultado^ frm = gcnew PantallaResultado(gano, "NIVEL 3: SPIDER PUNK", "SPIDER PUNK", texto);
+			System::Windows::Forms::DialogResult r = frm->ShowDialog(this);
+			delete frm;
+			if (gano) {
+				combateTerminado = true;
+				this->DialogResult = System::Windows::Forms::DialogResult::OK;
+			}
+			else if (r == System::Windows::Forms::DialogResult::OK) {
+				punk->SetVida(100);
+				controladora->LimpiarProyectiles();                  // sin disparos de la partida anterior
+				controladora->LimpiarProyectilesHorizontales();
+				IrASala(3, 60, 650);
+				timerJuego->Enabled = true;
+			}
+			else {
+				this->DialogResult = System::Windows::Forms::DialogResult::Cancel;
+			}
+		}
 		bool ComprobarFinCombate() {
 			Jefe* spot = controladora->getJefe();
 			if (spot == nullptr || combateTerminado) return false;
 			if (spot->getVida() <= 0) {
-				combateTerminado = true;
-				timerJuego->Enabled = false;
-				MessageBox::Show("Derrotaste a Spot! Nivel completado.");
-				this->DialogResult = System::Windows::Forms::DialogResult::OK;
+				TerminarNivel(true);
 				return true;
 			}
 			if (punk->getVida() <= 0) {
-				timerJuego->Enabled = false;   
-				MessageBox::Show("Spot te derroto. Intentalo de nuevo!");
-				IrASala(3, 60, 650);           
-				timerJuego->Enabled = false;
+				TerminarNivel(false);
 				return true;
 			}
 			return false;
@@ -165,8 +185,8 @@ namespace AlgoritmosProyectoFinal2 {
 	protected:
 		virtual bool ProcessCmdKey(Message% msg, Keys keyData) override {
 			if (novela != nullptr && novela->EstaActivo()) {
-				novela->ProcesarTecla(keyData & Keys::KeyCode); 
-				return true;                                
+				novela->ProcesarTecla(keyData & Keys::KeyCode);
+				return true;
 			}
 			return Form::ProcessCmdKey(msg, keyData);
 		}
@@ -232,13 +252,13 @@ namespace AlgoritmosProyectoFinal2 {
 	private: System::Windows::Forms::Label^ lblPuntaje;
 	private: System::Windows::Forms::Label^ lblVida;
 	private: System::Windows::Forms::Label^ lblPersonaje;
-private: System::Windows::Forms::Panel^ pnlTexto;
-private: System::Windows::Forms::Label^ label4;
-private: System::Windows::Forms::Timer^ timerMovimiento;
-private: System::Windows::Forms::Timer^ timerAnimacion;
+	private: System::Windows::Forms::Panel^ pnlTexto;
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Timer^ timerMovimiento;
+	private: System::Windows::Forms::Timer^ timerAnimacion;
 
 
-	   SpiderPunk* punk;
+		   SpiderPunk* punk;
 #pragma region Windows Form Designer generated code
 
 		   void InitializeComponent(void)
@@ -717,7 +737,7 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 		else if (teclaW) dir = 'W';
 		else if (teclaS) dir = 'S';
 
-		if (dir == ' ') {           
+		if (dir == ' ') {
 			punk->ProtaQuieto();
 			return;
 		}
@@ -726,7 +746,7 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 		punk->SetCaminando(true);
 		int frame = punk->GetIdX();
 		punk->move(buffer1->Graphics, dir);
-		punk->SetIdX(frame);      
+		punk->SetIdX(frame);
 
 		if (controladora->HayColision(punk)) {
 			punk->SetPX(xAnterior);
@@ -785,14 +805,16 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 			break;
 		case Keys::E: {
 			Cofre* cofre = controladora->CofreColisionando(punk);
-			if (cofre != nullptr && !cofre->GetAbierto()) {     
-				if (JugarRitmo(1)) {                             
+			if (cofre != nullptr && !cofre->GetAbierto()) {
+				if (JugarRitmo(1)) {
 					cofre->SetAbierto(true);
 					MarcarCofre(cofre->GetId());
 				}
 			}
 			break;
 		}
+		case Keys::F7: TerminarNivel(true); return;    // PRUEBA: ver la pantalla de victoria (borrar al terminar)
+		case Keys::F8: TerminarNivel(false); return;   // PRUEBA: ver la pantalla de derrota (borrar al terminar)
 		case Keys::F2:
 			modoDebug = !modoDebug;
 			button1->Visible = modoDebug;
@@ -920,5 +942,5 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 	private: System::Void timerAnimacion_Tick(System::Object^ sender, System::EventArgs^ e) {
 		punk->ProtaAnimacion();
 	}
-};
+	};
 }

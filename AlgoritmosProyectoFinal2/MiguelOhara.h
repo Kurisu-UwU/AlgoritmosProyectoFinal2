@@ -22,6 +22,4 @@ public:
 		idY = idy;
 	};
 	~MiguelOhara() {}
-
-	
 };

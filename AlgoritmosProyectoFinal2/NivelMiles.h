@@ -5,6 +5,7 @@
 #include "ControladoraPersecucion.h"
 #include "Gwen.h"
 #include "EnemigoPerseguidor.h"
+#include "PantallaResultado.h"
 
 #define DANO_ENEMIGO 20   // vida que quita un enemigo
 
@@ -42,7 +43,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(0, 0, 0, 223, 300);
 			controladora->GenerarObstaculo(0, 223, 0, 680 - 223, 110);
 			controladora->GenerarObstaculo(433, 0, 0, 284, 10);
-			controladora->GenerarObstaculo(887, 0, 0, 255, 925-887);
+			controladora->GenerarObstaculo(887, 0, 0, 255, 925 - 887);
 			controladora->GenerarObstaculo(1082, 0, 0, 478, 20);
 			controladora->GenerarObstaculo(84, 662, 0, 680 - 662, 1214 - 84);
 			controladora->GenerarObstaculo(249, 224, 0, 280 - 224, 284 - 249);
@@ -51,15 +52,13 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(218, 455, 0, 506 - 455, 300 - 218);
 			controladora->GenerarObstaculo(254, 387, 0, 80, 10);
 			controladora->GenerarObstaculo(450, 250, 0, 50, 205);
-			//Acontroladora->GenerarObstaculo(640, 250, 0, 80, 20);
 			controladora->GenerarObstaculo(1040, 250, 0, 20, 50);
 			controladora->GenerarObstaculo(841, 250, 0, 284 - 250, 925 - 841);
 			controladora->GenerarObstaculo(841, 392, 0, 478 - 392, 863 - 841);
-			//Dcontroladora->GenerarObstaculo(841, 284, 0, 333 - 284, 863 - 841);
 			controladora->GenerarObstaculo(863, 453, 0, 478 - 453, 1082 - 863);
 			controladora->GenerarObstaculo(0, 0, 0, 20, 1220);
 
-			controladora->GenerarPuerta(1114, 36, 1200 - 1114, 75 - 36, 3, 1100, 550);
+			controladora->GenerarPuerta(1114, 36, 1200 - 1114, 75 - 36, 3, 1056, 494);
 			controladora->GenerarObstaculo(1210, 0, 0, 840, 60);
 		}
 		void CargarNivel2() {
@@ -79,7 +78,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(1016, 420, 0, 15, 1040 - 1016);
 			controladora->GenerarObstaculo(1190, 420, 0, 15, 1220 - 1142);
 
-			controladora->GenerarPuerta(0, 10, 1200, 20, 4, 1120, 530);
+			controladora->GenerarPuerta(0, 636, 1200, 20, 2, 1112, 110);
+			controladora->GenerarPuerta(0, 10, 1200, 20, 4, 1074, 468);
 		}
 		void CargarNivel3() {
 			controladora->LimpiarPuertas();
@@ -100,12 +100,11 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(340, 470, 0, 487 - 470, 736 - 340);
 			controladora->GenerarObstaculo(850, 130, 0, 680 - 130, 20);
 			controladora->GenerarObstaculo(850, 220, 0, 490 - 220, 1020 - 850);
-			controladora->GenerarObstaculo(1024, 614, 0, 680 - 614, 1220 - 1024);
 			controladora->GenerarObstaculo(1120, 220, 0, 20, 100);
 			controladora->GenerarObstaculo(1020, 414, 0, 436 - 414, 1096 - 1020);
-			//controladora->GenerarObstaculo(1163, 414, 0, 436 - 414, 1220 - 1163);
 
 			controladora->GenerarPuerta(0, 0, 180, 680, 5, 1050, 60);
+			controladora->GenerarPuerta(1024, 614, 300, 100, 3, 38, 60);
 			controladora->GenerarPlaca(595, 305, 54, 70, true, 190, 20, 83, 207);
 		}
 		void CargarNivel4() {
@@ -123,13 +122,11 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(140, 160, 0, 480 - 160, 30);
 			controladora->GenerarObstaculo(140, 450, 0, 30, 1220 - 140);
 			controladora->GenerarObstaculo(610, 270, 0, 480 - 270, 1220 - 610);
+			controladora->GenerarObstaculo(1032, 180, 0, 277 - 180, 1109 - 1032);
 
-			controladora->GenerarPuerta(1200, 0, 60, 840, 3, 60, 340);
+			controladora->GenerarPuerta(1190, 421, 60, 840, 3, 60, 340);
 			controladora->GenerarPlaca(948, 200, 54, 66, false, 1106, 502, 83, 104);
 		}
-		//bool PuedeEntrarSala(int sala) {
-		//	return sala != 3;
-		//}
 		void IrASala(int sala, int px, int py) {
 			if (sala != 1) DetenerPersecucion();
 			salaActual = sala;
@@ -639,7 +636,6 @@ namespace AlgoritmosProyectoFinal2 {
 		bmpGwen = gcnew Bitmap("Imagenes/Gwen.png");
 		bmpEnemigo = gcnew Bitmap("Imagenes/Robotsito.png");
 		bmpMiles = gcnew Bitmap("Imagenes/MilesMorales.png");
-		bmpPeny = gcnew Bitmap("Imagenes/PenyParker.png");
 		bmpMilesInvisible = CrearVersionTransparente(bmpMiles, 90);
 		bmpBotonSin = gcnew Bitmap("Imagenes/BotonSinPresionar.png");
 		bmpBotonPres = gcnew Bitmap("Imagenes/BotonPresionado.png");
@@ -651,7 +647,7 @@ namespace AlgoritmosProyectoFinal2 {
 		miles = new MilesMorales(350, 50, 64, 64, 100, 4, 4, 100, 100, 0, "Miles", 'S', 1, 1);
 		gwen = new Gwen(532, 128, 4, 64, 64, true, 0);
 		enemigo1 = new EnemigoPerseguidor(640, 356, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
-		enemigo2 = new EnemigoPerseguidor(400, 400, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
+		enemigo2 = new EnemigoPerseguidor(400, 390, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		enemigo3 = new EnemigoPerseguidor(210, 220, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		novela = gcnew NovelaVisual(pnlTexto);
 		novela->Iniciar(19);
@@ -681,6 +677,28 @@ namespace AlgoritmosProyectoFinal2 {
 		miles->Reaparecer();
 		IrASala(salaActual, xEntrada, yEntrada);
 	}
+		   // Muestra la pantalla de victoria / derrota.
+	private: void TerminarNivel(bool gano) {
+		timerJuego->Enabled = false;
+		if (timerPersecucion != nullptr) timerPersecucion->Enabled = false;   // IrASala lo vuelve a encender si hace falta
+		SoltarTeclas();
+		String^ texto;
+		if (gano) texto = "Nivel completado!";
+		else texto = "Te quedaste sin vida";
+		PantallaResultado^ frm = gcnew PantallaResultado(gano, "NIVEL 1: MILES MORALES", "MILES MORALES", texto);
+		System::Windows::Forms::DialogResult r = frm->ShowDialog(this);
+		delete frm;
+		if (gano) {
+			this->DialogResult = System::Windows::Forms::DialogResult::OK;
+		}
+		else if (r == System::Windows::Forms::DialogResult::OK) {
+			ReiniciarSala();
+			timerJuego->Enabled = true;
+		}
+		else {
+			this->DialogResult = System::Windows::Forms::DialogResult::Cancel;
+		}
+	}
 	private: void ActualizarEnemigo(EnemigoPerseguidor* enemigo) {
 		if (!miles->GetInvisibilidad()) {
 			enemigo->Perseguir(miles, controladora->GetObstaculos());
@@ -690,7 +708,7 @@ namespace AlgoritmosProyectoFinal2 {
 		if (enemigo->GetExistencia() && enemigo->CrearRectangle().IntersectsWith(hitboxMiles)) {
 			miles->RecibirDanio(DANO_ENEMIGO);
 		}
-		if (miles->GetVida() <= 0) ReiniciarSala();
+		if (miles->GetVida() <= 0) TerminarNivel(false);
 	}
 	private: System::String^ TextoHabilidad() {
 		if (miles->GetInvisibilidad())
@@ -862,15 +880,11 @@ namespace AlgoritmosProyectoFinal2 {
 				controladora->Disparar(miles);
 			}
 			break;
-		case Keys::E: {
-			Cofre* cofre = controladora->CofreColisionando(miles);
-			if (cofre != nullptr && !cofre->GetAbierto()) {
-			}
-			break;
-		}
 		case Keys::Enter:
 			if (persecucionActiva) { PersecucionEnter(); e->SuppressKeyPress = true; }
 			break;
+		case Keys::F7: TerminarNivel(true); return;    // PRUEBA: ver la pantalla de victoria (borrar al terminar)
+		case Keys::F8: TerminarNivel(false); return;   // PRUEBA: ver la pantalla de derrota (borrar al terminar)
 		case Keys::F2:
 			modoDebug = !modoDebug;
 			btnPersecucion->Visible = modoDebug;
@@ -983,6 +997,8 @@ namespace AlgoritmosProyectoFinal2 {
 		case PERSE_PERDIO: IniciarPersecucion(); break;               // reintentar
 		case PERSE_GANO:                                              // sigue a la sala 2
 			miles->SetVida(100);
+			miles->SetPX(322);
+			miles->SetPY(100);
 			DetenerPersecucion();
 			IrASala(2, 350, 50);
 			break;

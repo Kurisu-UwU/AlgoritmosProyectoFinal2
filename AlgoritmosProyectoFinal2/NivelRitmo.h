@@ -25,18 +25,10 @@ namespace AlgoritmosProyectoFinal2 {
 			bmpPunk = gcnew Bitmap("Imagenes/SpiderPunk.png");
 			bmpMapaMusical = gcnew Bitmap("Imagenes/PunkMapaMusical.png");
 			controladora = new ControladoraNivelRitmo();
-			//sndB = CargarSonido("Sonidos/NotaB.wav");
-			//sndN = CargarSonido("Sonidos/NotaN.wav");
-			//sndM = CargarSonido("Sonidos/NotaM.wav");
-			//sndFallo = CargarSonido("Sonidos/Fallo.wav");
 			punk = punkquiero;
-			::tiempo = 0;   // reinicia el reloj global en cada cofre (si cerraste a la mitad quedaba sucio)
+			::tiempo = 0;   // reinicia el reloj global en cada cofre
 		}
-
 	protected:
-		/// <summary>
-		/// Clean up any resources being used.
-		/// </summary>
 		~NivelRitmo()
 		{
 			if (components)
@@ -66,7 +58,7 @@ namespace AlgoritmosProyectoFinal2 {
 		SpiderPunk* punk;
 		int tiempo = 0;
 	private: System::Windows::Forms::Label^ label1;
-		   static const int DANO_FALLO = 5;   // vida que se pierde por cada nota fallada (cambia el numero a gusto)
+		   static const int DANO_FALLO = 5;
 		void RestarVida(int cantidad) {
 			if (cantidad <= 0) return;
 			int nueva = (int)punk->GetVida() - cantidad;

@@ -10,14 +10,6 @@ namespace AlgoritmosProyectoFinal2 {
 	using namespace System::Windows::Forms;
 	using namespace System::Drawing;
 	using namespace System::Drawing::Drawing2D;
-
-	// Parte final del juego (se abre cuando se completan los 3 niveles):
-	//   etapa 0: animacion de las grietas y aparecen Spider Punk y Gwen
-	//   etapa 1: dialogo final de todos          (Dialogos/escena14.txt)
-	//   etapa 2: tarjetas de la pregunta         (Dialogos/escena22.txt)
-	//   etapa 3: el jugador elige un personaje   (A / D para moverse, Z o Enter para elegir)
-	//   etapa 4: dialogo del personaje elegido   (escena15 = Miles, 16 = Miguel, 17 = Punk)
-	//   etapa 5: puntuacion final, se guarda en puntajes.dat y se abre el marcador con Enter
 	public ref class NivelFinal : public System::Windows::Forms::Form
 	{
 	private:
@@ -43,19 +35,16 @@ namespace AlgoritmosProyectoFinal2 {
 
 		int ANCHO;
 		int ALTO;
-		int CALLE;       // y donde empieza la calle (los pies de los personajes quedan justo encima)
 		int etapa;
-		int cuadros;     // cuenta los ticks del timer (se usa en la animacion)
+		int cuadros;
 		int opcion;      // 1 = Miles, 2 = Miguel, 3 = Punk
 		bool guardado;
 		bool nuevoRecord;
 
 	public:
-		NivelFinal(void)
-		{
+		NivelFinal(void){
 			ANCHO = 1280;
 			ALTO = 720;
-			CALLE = 560;
 			etapa = 0;
 			cuadros = 0;
 			opcion = 1;
@@ -74,13 +63,13 @@ namespace AlgoritmosProyectoFinal2 {
 			pnlEscena->Location = System::Drawing::Point(0, 0);
 			pnlEscena->Size = System::Drawing::Size(ANCHO, ALTO);
 
-			pnlTexto = gcnew Panel();   // aqui dibuja los cuadros de texto la NovelaVisual (mismo tamano que en NivelPunk)
+			pnlTexto = gcnew Panel();   //dibuja cuadros text
 			pnlTexto->Location = System::Drawing::Point(32, 615);
 			pnlTexto->Size = System::Drawing::Size(1215, 89);
 			pnlTexto->Visible = false;
 
 			this->Controls->Add(pnlEscena);
-			this->Controls->Add(pnlTexto);   // se agrega despues para que quede encima de pnlEscena
+			this->Controls->Add(pnlTexto);
 
 			fuenteTitulo = gcnew System::Drawing::Font("Comic Sans MS", 60.0f, FontStyle::Bold);
 			fuenteGrande = gcnew System::Drawing::Font("Comic Sans MS", 24.0f, FontStyle::Bold);
@@ -98,8 +87,7 @@ namespace AlgoritmosProyectoFinal2 {
 
 	private:
 		// ------------------------------------------------------------------ eventos
-		System::Void NivelFinal_Load(System::Object^ sender, System::EventArgs^ e)
-		{
+		System::Void NivelFinal_Load(System::Object^ sender, System::EventArgs^ e){
 			gr = pnlEscena->CreateGraphics();
 			space = BufferedGraphicsManager::Current;
 			buffer = space->Allocate(gr, pnlEscena->ClientRectangle);
@@ -115,13 +103,11 @@ namespace AlgoritmosProyectoFinal2 {
 			novela = gcnew NovelaVisual(pnlTexto);
 			timerFinal->Start();
 		}
-		System::Void NivelFinal_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e)
-		{
+		System::Void NivelFinal_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e){
 			timerFinal->Stop();
 			if (novela != nullptr) novela->Liberar();
 		}
-		System::Void NivelFinal_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e)
-		{
+		System::Void NivelFinal_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e){
 			// mientras hay un dialogo, las teclas son para el dialogo (Espacio, Z, X...)
 			if (novela != nullptr && novela->EstaActivo()) {
 				novela->ProcesarTecla(e->KeyCode);
@@ -147,8 +133,7 @@ namespace AlgoritmosProyectoFinal2 {
 				this->DialogResult = System::Windows::Forms::DialogResult::OK;   // cierra el final
 			}
 		}
-		System::Void timerFinal_Tick(System::Object^ sender, System::EventArgs^ e)
-		{
+		System::Void timerFinal_Tick(System::Object^ sender, System::EventArgs^ e){
 			if (buffer == nullptr) return;
 			cuadros++;
 			Graphics^ g = buffer->Graphics;
@@ -189,55 +174,45 @@ namespace AlgoritmosProyectoFinal2 {
 			}
 			buffer->Render(gr);
 		}
-
 		//datos
-		Bitmap^ BmpPersonaje(int n)
-		{
+		Bitmap^ BmpPersonaje(int n){
 			if (n == 1) return bmpMiles;
 			if (n == 2) return bmpMiguel;
 			return bmpPunk;
 		}
-		String^ NombrePersonaje(int n)
-		{
+		String^ NombrePersonaje(int n){
 			if (n == 1) return "MILES MORALES";
 			if (n == 2) return "MIGUEL O'HARA";
 			return "SPIDER PUNK";
 		}
-		// Se guarda una sola vez en puntajes.dat (archivo binario)
-		void GuardarResultado()
-		{
+		//Guardar binario
+		void GuardarResultado(){
 			if (guardado) return;
 			guardado = true;
 			int mejorAnterior = MejorPuntaje();
 			nuevoRecord = (puntuaciontotal > mejorAnterior);
 			GuardarPuntaje(nombreJugador, puntuaciontotal);
 		}
-
 		//dibujo
-		void DibujarPersonaje(Graphics^ g, Bitmap^ bmp, int x, int y, int tam)
-		{
+		void DibujarPersonaje(Graphics^ g, Bitmap^ bmp, int x, int y, int tam){
 			g->DrawImage(bmp, System::Drawing::Rectangle(x, y, tam, tam), System::Drawing::Rectangle(0, 0, 64, 64), GraphicsUnit::Pixel);
 		}
 		void DibujarFondo(Graphics^ g){
 			buffer->Graphics->DrawImage(bmpMapa2, 0, 0, this->Width, this->Height);
 		}
-		void DibujarGrieta(Graphics^ g, int cx, int cy, double escala)
-		{
+		void DibujarGrieta(Graphics^ g, int cx, int cy, double escala){
 		}
 		// Miles y Miguel a la izquierda, Punk y Gwen a la derecha
-		void DibujarEscena(Graphics^ g)
-		{
+		void DibujarEscena(Graphics^ g){
 			DibujarFondo(g);
 			DibujarPersonaje(g, bmpMiles, 300, 300, 64 * 1.5);
 			DibujarPersonaje(g, bmpMiguel, 470, 300, 64 * 1.5);
 			DibujarPersonaje(g, bmpPunk, 800, 300, 64 * 1.5);
 			DibujarPersonaje(g, bmpGwen, 970, 300, 64 * 1.5);
 		}
-		void DibujarAnimacion(Graphics^ g)
-		{
+		void DibujarAnimacion(Graphics^ g){
 		}
-		void DibujarSeleccion(Graphics^ g)
-		{
+		void DibujarSeleccion(Graphics^ g){
 			g->Clear(Color::FromArgb(12, 12, 28));
 			SolidBrush^ brTexto = gcnew SolidBrush(Color::White);
 			SolidBrush^ brSel = gcnew SolidBrush(Color::FromArgb(50, 0, 255, 0));
@@ -263,13 +238,11 @@ namespace AlgoritmosProyectoFinal2 {
 			delete centro;
 		}
 		// Mientras se muestra el dialogo del personaje elegido
-		void DibujarEleccion(Graphics^ g)
-		{
+		void DibujarEleccion(Graphics^ g){
 			DibujarFondo(g);
 			DibujarPersonaje(g, BmpPersonaje(opcion), ANCHO / 2 - 128, 330, 256);
 		}
-		void DibujarResultado(Graphics^ g)
-		{
+		void DibujarResultado(Graphics^ g){
 			g->Clear(Color::FromArgb(12, 12, 28));
 			SolidBrush^ brTexto = gcnew SolidBrush(Color::White);
 			SolidBrush^ brTitulo = gcnew SolidBrush(Color::Lime);
@@ -293,9 +266,6 @@ namespace AlgoritmosProyectoFinal2 {
 		}
 	private: System::Void InitializeComponent() {
 		this->SuspendLayout();
-		// 
-		// NivelFinal
-		// 
 		this->ClientSize = System::Drawing::Size(1241, 845);
 		this->Name = L"NivelFinal";
 		this->Load += gcnew System::EventHandler(this, &NivelFinal::NivelFinal_Load_1);

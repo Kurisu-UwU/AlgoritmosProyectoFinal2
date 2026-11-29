@@ -164,5 +164,8 @@
     <ClInclude Include="RegistroNombre.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PantallaResultado.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -16,7 +16,6 @@ namespace AlgoritmosProyectoFinal2 {
 		Panel^ panel;
 		System::Windows::Forms::Timer^ timer;
 
-		// linea actual
 		String^ nombreActual;
 		int perfilActual;
 		bool izqActual;
@@ -29,11 +28,11 @@ namespace AlgoritmosProyectoFinal2 {
 		double acum;
 		int esperaAuto;
 		int parteIntro;                 // escena 19: en que parte va (0 = contexto, 1 = canon, 2 = Miles con Spot)
-		int elencoDesde, elencoHasta;   // narrador: que personajes del elenco se muestran en esta linea
-		int anchoElenco;                // ancho que ocupan esos retratos
+		int elencoDesde, elencoHasta;  
+		int anchoElenco;              
 		bool activo;
 		bool acelerado;
-		ArchivoDialogos* dialogos;   // lineas de la escena actual (leidas de Dialogos/escenaNN.txt)
+		ArchivoDialogos* dialogos;  
 		String^ textoEnvuelto;
 
 		Graphics^ grp;
@@ -105,12 +104,6 @@ namespace AlgoritmosProyectoFinal2 {
 		~NovelaVisual() { delete dialogos; }
 		bool EstaActivo() { return activo; }
 
-		// ---- reproducir un dialogo ------------------------------------------------------------------
-		// 1 = Punk intro | 2 = Punk antes de Spot | 3 = Miles intro | 4 = Miles con Gwen | 5 = Miguel intro
-		// 6 = Miguel 1 | 7 = Miguel 2 (llamada) | 8 = Miguel final | 9 = Peter Porker | 10 = Pavitr
-		// 11 = Noir | 12 = Spider Woman | 13 = Spot escapa | 14 = Final (todos) | 15 = Final Miles
-		// 16 = Final Miguel | 17 = Final Punk | 18 = Final nivel 3
-		// 19 = Intro completa (narrador contexto + narrador canon + Miles con Spot) | 20 = solo narrador contexto | 21 = solo narrador canon
 		void Iniciar(int numeroEscena) {
 			escena = numeroEscena;
 			indice = 0;
@@ -169,12 +162,12 @@ namespace AlgoritmosProyectoFinal2 {
 			nombreActual = n; perfilActual = perfil; izqActual = izq; textoActual = t->Trim(); velActual = v;
 			elencoDesde = 0; elencoHasta = 0;
 		}
-		// Narrador (perfil 13): sin retrato propio; muestra los personajes del elenco desde..hasta-1 (ver PerfilElenco)
+		// Narrador (perfil 13): sin retrato propio
 		void LineaNarrador(String^ t, int v, int desde, int hasta) {
 			nombreActual = "Narrador"; perfilActual = 13; izqActual = true; textoActual = t->Trim(); velActual = v;
 			elencoDesde = desde; elencoHasta = hasta;
 		}
-		// Orden del elenco: 0 Gwen | 1 Spider Punk | 2 Miguel | 3 Miles | 4 Spot
+		// 0 Gwen | 1 Spider Punk | 2 Miguel | 3 Miles | 4 Spot
 		int PerfilElenco(int i) {
 			switch (i) {
 			case 0: return 4;
@@ -184,20 +177,17 @@ namespace AlgoritmosProyectoFinal2 {
 			default: return 5;
 			}
 		}
-		// Devuelve false cuando ya no hay mas lineas
 		bool CargarLinea() {
 			if (escena == 19) return LineaIntroCompleta();
 			return LineaDeArchivo();
 		}
-		// Numero del archivo Dialogos/escenaNN.txt que le toca a la escena actual
-		// (la 19 encadena tres archivos: 20 narrador contexto -> 21 narrador canon -> 3 Miles con Spot)
 		int ArchivoActual() {
 			if (escena != 19) return escena;
 			if (parteIntro == 0) return 20;
 			if (parteIntro == 1) return 21;
 			return 3;
 		}
-		// Toma la linea "indice" del archivo ya cargado y la pasa a Linea / LineaNarrador
+		// Toma la linea indice del archivo ya cargado y la pasa a Linea / LineaNarrador
 		bool LineaDeArchivo() {
 			if (indice >= dialogos->Cantidad()) return false;
 			LineaDialogo l = dialogos->Obtener(indice);
@@ -218,8 +208,6 @@ namespace AlgoritmosProyectoFinal2 {
 			}
 			return hay;
 		}
-		// =========================================================
-
 		void AlClick(Object^ sender, EventArgs^ e) { Avanzar(); }
 		void Avanzar() {
 			if (!activo) return;
@@ -240,7 +228,7 @@ namespace AlgoritmosProyectoFinal2 {
 		void PrepararTexto() {
 			visibles = 0; acum = 0; esperaAuto = 0;
 			int W = panel->ClientSize.Width;
-			anchoElenco = (elencoHasta - elencoDesde) * 54;   // 48 de retrato + 6 de separacion
+			anchoElenco = (elencoHasta - elencoDesde) * 54;
 			if (perfilActual == 0) { textoEnvuelto = Envolver(textoActual, fuenteTitulo, W - 80.0f); }
 			else if (perfilActual == 13) { textoEnvuelto = Envolver(textoActual, fuenteTexto, W - 64.0f - anchoElenco); }
 			else { textoEnvuelto = Envolver(textoActual, fuenteTexto, W - (MARG + RET + 16) - 24.0f); }
@@ -265,7 +253,7 @@ namespace AlgoritmosProyectoFinal2 {
 			}
 			return resultado + linea;
 		}
-		// pausa DESPUES de mostrar la letra anterior (los puntos y signos hacen pausa dramatica)
+		// pausa despues de mostrar la letra
 		double RetardoDespuesDe(wchar_t anterior, int velocidad) {
 			if (anterior == L'\n') return 0.0;
 			if (anterior == L'.' || anterior == L',' || anterior == L'?' || anterior == L'!') return velocidad * 6.0;
@@ -347,7 +335,6 @@ namespace AlgoritmosProyectoFinal2 {
 			String^ visible = textoEnvuelto->Substring(0, visibles);
 
 			if (perfilActual == 0) {
-				// tarjeta de titulo: texto grande centrado
 				StringFormat^ fmtCentro = gcnew StringFormat();
 				fmtCentro->Alignment = StringAlignment::Center;
 				fmtCentro->LineAlignment = StringAlignment::Center;
@@ -355,7 +342,7 @@ namespace AlgoritmosProyectoFinal2 {
 				delete fmtCentro;
 			}
 			else if (perfilActual == 13) {
-				// narrador: texto a la izquierda y, a la derecha, los retratos de los personajes que aparecen
+				// narrador: texto a la izquierda y, a la derecha
 				int x0 = 24;
 				int x1 = W - 24 - anchoElenco - 16;
 				int cuantos = elencoHasta - elencoDesde;

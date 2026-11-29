@@ -169,6 +169,9 @@
     <ClInclude Include="PantallaPrincipal.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="PantallaResultado.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Perseguidor.h" />
     <ClInclude Include="PlacaPresion.h" />
     <ClInclude Include="Protagonistas.h" />
@@ -204,6 +207,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="PantallaPrincipal.resx">
       <DependentUpon>PantallaPrincipal.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PantallaResultado.resx">
+      <DependentUpon>PantallaResultado.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="RegistroNombre.resx">
       <DependentUpon>RegistroNombre.h</DependentUpon>
