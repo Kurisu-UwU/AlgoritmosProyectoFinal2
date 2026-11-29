@@ -166,7 +166,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 4, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(1200, 0, 30, 840, 4, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel4() {
@@ -188,7 +190,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 3, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 30, 840, 3, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 			controladora->GenerarPuerta(0, 650, 1210, 30, 9, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -238,8 +240,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 7, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 1, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(1200, 0, 30, 840, 7, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 1, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 		}
 
 		void CargarNivel7() {
@@ -257,9 +259,11 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarPosteLuz(480, 200, 60, 15);
 			controladora->AgregarPosteLuz(720, 200, 60, 15);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 8, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 2, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
-			controladora->GenerarPuerta(0, 0, 30, 840, 6, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(1200, 0, 30, 840, 8, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 2, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 30, 840, 6, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel8() {
@@ -275,8 +279,8 @@ namespace AlgoritmosProyectoFinal2 {
 
 			controladora->AgregarMancha(1100, 260, 75, 150);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 7, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1100, 260, 75, 150, 14, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(0, 0, 30, 840, 7, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1100, 260, 75, 150, 14, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel9() {
@@ -296,9 +300,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarPosteLuz(480, 200, 60, 15);
 			controladora->AgregarPosteLuz(720, 200, 60, 15);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 10, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 4, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
-			controladora->GenerarPuerta(35, 260, 75, 150, 15, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1200, 0, 30, 840, 10, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 4, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(35, 260, 75, 150, 15, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel10() {
@@ -320,8 +324,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 1210, 30, 5, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
-			controladora->GenerarPuerta(0, 0, 30, 840, 9, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 1210, 30, 5, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 30, 840, 9, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel11() {
@@ -369,7 +373,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 13, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(1200, 0, 30, 840, 13, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel13() {
@@ -383,8 +387,10 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 12, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1200, 0, 30, 840, 14, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(0, 0, 30, 840, 12, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1200, 0, 30, 840, 14, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel14() {
@@ -404,9 +410,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarPosteLuz(720, 370, 60, 15);
 			controladora->AgregarPosteLuz(480, 370, 60, 15);
 
-			controladora->GenerarPuerta(1100, 260, 75, 150, 8, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1100, 260, 75, 150, 8, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 			controladora->GenerarPuerta(0, 650, 1210, 30, 19, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
-			controladora->GenerarPuerta(0, 0, 30, 840, 13, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 30, 840, 13, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel15() {
@@ -430,7 +436,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1100, 260, 75, 150, 9, 150, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1100, 260, 75, 150, 9, 150, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 			controladora->GenerarPuerta(0, 650, 1210, 30, 20, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -456,8 +462,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 17, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 11, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(1200, 0, 30, 840, 17, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 11, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 			controladora->GenerarPuerta(0, 650, 1210, 30, 21, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -472,8 +478,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 16, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1200, 0, 30, 840, 18, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 30, 840, 16, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1200, 0, 30, 840, 18, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel18() {
@@ -491,8 +497,8 @@ namespace AlgoritmosProyectoFinal2 {
 
 			controladora->AgregarMancha(1100, 260, 75, 150);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 17, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1100, 260, 75, 150, 1, 150, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(0, 0, 30, 840, 17, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1100, 260, 75, 150, 1, 150, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel19() {
@@ -514,8 +520,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 20, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 14, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(1200, 0, 30, 840, 20, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 14, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 		}
 
 		void CargarNivel20() {
@@ -540,8 +546,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 19, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(0, 0, 1210, 30, 15, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 30, 840, 19, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 1210, 30, 15, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 			controladora->GenerarPuerta(0, 650, 1210, 30, 25, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -570,7 +576,7 @@ namespace AlgoritmosProyectoFinal2 {
 
 			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
 
-			controladora->GenerarPuerta(0, 0, 1210, 30, 16, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(0, 0, 1210, 30, 16, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 		}
 
 		void CargarNivel22() {
@@ -586,8 +592,8 @@ namespace AlgoritmosProyectoFinal2 {
 
 			controladora->AgregarMancha(35, 260, 75, 150);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 23, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(35, 260, 75, 150, 2, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1200, 0, 30, 840, 23, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(35, 260, 75, 150, 2, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel23() {
@@ -601,8 +607,10 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 22, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1200, 0, 30, 840, 24, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(0, 0, 30, 840, 22, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1200, 0, 30, 840, 24, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel24() {
@@ -620,7 +628,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 23, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(0, 0, 30, 840, 23, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel25() {
@@ -642,11 +652,13 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
 			controladora->AgregarConos1(1150, 280, 60, 60);
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 1210, 30, 20, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 1210, 30, 20, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 
 		}
 
@@ -826,6 +838,7 @@ protected private:
 		Bitmap^ bmpPeterPorker;
 		Bitmap^ bmpSpiderNoir;
 		Bitmap^ bmpTelarana;
+		Bitmap^ bmpEnemigo;
 
 		NovelaVisual^ novela;
 		MiguelOhara* miguel;
@@ -1414,6 +1427,7 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 		bmpPeterPorker = gcnew Bitmap("Imagenes/PeterPorker.png");
 		bmpSpiderNoir = gcnew Bitmap("Imagenes/SpiderNoir.png");
 		bmpTelarana = gcnew Bitmap("Imagenes/Telarana.png");
+		bmpEnemigo = gcnew Bitmap("Imagenes/Robotsito.png");
 
 		miguel = new MiguelOhara(100, 300, 64, 64, 100, 20, 20, 100, 100, 0, "Miguel", 'S', 1, 1);
 		IrASala(16, 100, 300);
@@ -1492,6 +1506,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer3->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer3->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego3->Width, pnlJuego3->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer3->Graphics, bmpEnemigo);
+
 		controladora->DibujarTelarana(buffer3->Graphics, bmpTelarana);
 		DibujarDebug(buffer3->Graphics, pnlJuego3);
 		buffer3->Render(gr3);
@@ -1503,6 +1521,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		DibujarDebug(buffer4->Graphics, pnlJuego4);
 		controladora->DibujarSolidos(buffer4->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego4->Width, pnlJuego4->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer4->Graphics, bmpEnemigo);
+
 		controladora->DibujarTelarana(buffer4->Graphics, bmpTelarana);
 		buffer4->Render(gr4);
 	}
@@ -1532,6 +1554,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer7->Graphics, bmpMiguel);
 		DibujarDebug(buffer7->Graphics, pnlJuego7);
 		controladora->DibujarSolidos(buffer7->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer7->Graphics, bmpEnemigo);
+
 		controladora->ActualizarTelarana(pnlJuego7->Width, pnlJuego7->Height);
 		controladora->DibujarTelarana(buffer7->Graphics, bmpTelarana);
 		buffer7->Render(gr7);
@@ -1598,6 +1624,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer13->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer13->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego13->Width, pnlJuego13->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer13->Graphics, bmpEnemigo);
+
 		controladora->DibujarTelarana(buffer13->Graphics, bmpTelarana);
 		DibujarDebug(buffer13->Graphics, pnlJuego13);
 		buffer13->Render(gr13);
@@ -1684,7 +1714,7 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		controladora->ActualizarTelarana(pnlJuego21->Width, pnlJuego21->Height);
 
 		controladora->ActualizarEnemigosMiguel(miguel);
-		controladora->DibujarEnemigosMiguel(buffer21->Graphics,bmpCono1);
+		controladora->DibujarEnemigosMiguel(buffer21->Graphics,bmpEnemigo);
 
 		controladora->DibujarTelarana(buffer21->Graphics, bmpTelarana);
 		buffer21->Render(gr21);
@@ -1706,6 +1736,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer23->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer23->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego23->Width, pnlJuego23->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer23->Graphics, bmpEnemigo);
+
 		controladora->DibujarTelarana(buffer23->Graphics, bmpTelarana);
 		DibujarDebug(buffer23->Graphics, pnlJuego23);
 		buffer23->Render(gr23);
@@ -1717,6 +1751,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		DibujarDebug(buffer24->Graphics, pnlJuego24);
 		controladora->DibujarSolidos(buffer24->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego24->Width, pnlJuego24->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer24->Graphics, bmpEnemigo);
+
 		controladora->DibujarTelarana(buffer24->Graphics, bmpTelarana);
 		buffer24->Render(gr24);
 	}
@@ -1726,6 +1764,10 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer25->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer25->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego25->Width, pnlJuego25->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer25->Graphics, bmpEnemigo);
+
 		controladora->DibujarTelarana(buffer25->Graphics, bmpTelarana);
 		DibujarDebug(buffer25->Graphics, pnlJuego25);
 		buffer25->Render(gr25);
