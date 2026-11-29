@@ -30,6 +30,7 @@ namespace AlgoritmosProyectoFinal2 {
 		BufferedGraphicsContext^ space;
 		BufferedGraphics^ buffer;
 
+		Bitmap^ bmpMapa2;
 		Bitmap^ bmpMiles;
 		Bitmap^ bmpMiguel;
 		Bitmap^ bmpPunk;
@@ -105,6 +106,7 @@ namespace AlgoritmosProyectoFinal2 {
 			buffer->Graphics->InterpolationMode = InterpolationMode::NearestNeighbor;   // para que el pixel art no se vea borroso
 			buffer->Graphics->PixelOffsetMode = PixelOffsetMode::Half;
 
+			bmpMapa2 = gcnew Bitmap("Imagenes/MiguelMapa2.png");
 			bmpMiles = gcnew Bitmap("Imagenes/MilesMorales.png");
 			bmpMiguel = gcnew Bitmap("Imagenes/MiguelOhara.png");
 			bmpPunk = gcnew Bitmap("Imagenes/SpiderPunk.png");
@@ -216,8 +218,8 @@ namespace AlgoritmosProyectoFinal2 {
 		{
 			g->DrawImage(bmp, System::Drawing::Rectangle(x, y, tam, tam), System::Drawing::Rectangle(0, 0, 64, 64), GraphicsUnit::Pixel);
 		}
-		void DibujarFondo(Graphics^ g)
-		{
+		void DibujarFondo(Graphics^ g){
+			buffer->Graphics->DrawImage(bmpMapa2, 0, 0, this->Width, this->Height);
 		}
 		void DibujarGrieta(Graphics^ g, int cx, int cy, double escala)
 		{
@@ -226,10 +228,10 @@ namespace AlgoritmosProyectoFinal2 {
 		void DibujarEscena(Graphics^ g)
 		{
 			DibujarFondo(g);
-			DibujarPersonaje(g, bmpMiles, 300, 404, 192);
-			DibujarPersonaje(g, bmpMiguel, 470, 404, 192);
-			DibujarPersonaje(g, bmpPunk, 800, 404, 192);
-			DibujarPersonaje(g, bmpGwen, 970, 404, 192);
+			DibujarPersonaje(g, bmpMiles, 300, 300, 64 * 1.5);
+			DibujarPersonaje(g, bmpMiguel, 470, 300, 64 * 1.5);
+			DibujarPersonaje(g, bmpPunk, 800, 300, 64 * 1.5);
+			DibujarPersonaje(g, bmpGwen, 970, 300, 64 * 1.5);
 		}
 		void DibujarAnimacion(Graphics^ g)
 		{
@@ -294,10 +296,11 @@ namespace AlgoritmosProyectoFinal2 {
 		// 
 		// NivelFinal
 		// 
-		this->ClientSize = System::Drawing::Size(284, 261);
+		this->ClientSize = System::Drawing::Size(1241, 845);
 		this->Name = L"NivelFinal";
 		this->Load += gcnew System::EventHandler(this, &NivelFinal::NivelFinal_Load_1);
 		this->ResumeLayout(false);
+
 	}
 private: System::Void NivelFinal_Load_1(System::Object^ sender, System::EventArgs^ e) {
 	}
