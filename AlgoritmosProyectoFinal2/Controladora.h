@@ -41,6 +41,7 @@ private:
     vector<PlacaPresion*> placas;
     vector<Muro*> Conos1;
     vector<Muro*> Conos2;
+    vector<Proyectil*> telarana;
     NPC* npc;
     int contadorProyectiles;
     int intervaloProyectiles;
@@ -152,6 +153,100 @@ public:
     }
 
     // =========================
+    // Telarañas
+    // =========================
+
+    bool ColisionTelarana(Rectangle rect) {
+
+        for (int i = 0; i < obstaculos.size(); i++)
+            if (rect.IntersectsWith(obstaculos[i]->CrearRectangle()))
+                return true;
+
+        for (int i = 0; i < PosteLuz.size(); i++)
+            if (rect.IntersectsWith(PosteLuz[i]->GetObstaculo()->CrearRectangle()))
+                return true;
+
+        for (int i = 0; i < Conos1.size(); i++)
+            if (rect.IntersectsWith(Conos1[i]->GetObstaculo()->CrearRectangle()))
+                return true;
+
+        for (int i = 0; i < Conos2.size(); i++)
+            if (rect.IntersectsWith(Conos2[i]->GetObstaculo()->CrearRectangle()))
+                return true;
+
+        for (int i = 0; i < Cerca1.size(); i++)
+            if (rect.IntersectsWith(Cerca1[i]->GetObstaculo()->CrearRectangle()))
+                return true;
+
+        for (int i = 0; i < Cerca2.size(); i++)
+            if (rect.IntersectsWith(Cerca2[i]->GetObstaculo()->CrearRectangle()))
+                return true;
+
+        return false;
+    }
+
+    void DispararMiguel(Protagonista* personaje) {
+
+        int x = personaje->GetPX() + personaje->GetAncho() / 2 - 6;
+        int y = personaje->GetPY() + personaje->GetAlto() / 2 - 6;
+
+        telarana.push_back(new Proyectil(x, y, personaje->GetMirada()));
+    }
+
+    void DibujarTelarana(Graphics^ g, Bitmap^ bmp) {
+
+        for (int i = 0; i < telarana.size(); i++) {
+            telarana[i]->Dibujar(g, bmp);
+        }
+    }
+
+    void ActualizarTelarana(int ancho, int alto) {
+
+        for (int i = 0; i < telarana.size(); i++) {
+            telarana[i]->Mover();
+            Rectangle rect = telarana[i]->CrearRectangle();
+            bool eliminar = false;
+            for (int j = 0; j < seguidores.size(); j++) {
+                if (seguidores[j]->GetExistencia() &&
+                    rect.IntersectsWith(seguidores[j]->CrearRectangle())) {
+
+                    seguidores[j]->Ralentizar();
+                    eliminar = true;
+                    break;
+                }
+            }
+            if (!eliminar && ColisionTelarana(rect)) {
+                eliminar = true;
+            }
+            if (telarana[i]->GetX() < 0 ||
+                telarana[i]->GetY() < 0 ||
+                rect.Right > ancho ||
+                rect.Bottom > alto) {
+
+                eliminar = true;
+            }
+            if (eliminar) {
+
+                delete telarana[i];
+
+                telarana.erase(
+                    telarana.begin() + i
+                );
+                i--;
+            }
+        }
+    }
+
+    void LimpiarProyectilesMiguel() {
+
+        for (int i = 0; i < telarana.size(); i++) {
+            delete telarana[i];
+        }
+
+        telarana.clear();
+    }
+
+    // =========================
     // METODOS DE OBJETOS
     // =========================
 
@@ -187,6 +282,7 @@ public:
     }
     void ActualizarPerseguidores(Protagonista* protagonista) {
         for (int i = 0; i < seguidores.size(); i++) {
+            seguidores[i]->ActualizarRalentizacion();
             seguidores[i]->Perseguir(protagonista, obstaculos);
         }
     }
@@ -439,8 +535,7 @@ public:
         nuevo->SetVelocidadVertical(0);
         proyectilesHorizontales.push_back(nuevo);
     }
-    void ActualizarProyectilesHorizontales(
-        Protagonista* protagonista, int anchoMapa) {
+    void ActualizarProyectilesHorizontales(Protagonista* protagonista, int anchoMapa) {
         contadorProyectiles++;
         if (contadorProyectiles >= intervaloProyectiles) {
             GenerarProyectilHorizontal();
