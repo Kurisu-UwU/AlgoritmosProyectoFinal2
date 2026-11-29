@@ -805,6 +805,7 @@ protected private:
 		bool modoDebug = false;
 		int salaActual = 16;
 		char ultimaDir = ' ';
+		bool teclaF = false;
 		bool teclaA = false, teclaD = false, teclaW = false, teclaS = false;
 
 private: System::Windows::Forms::Label^ lblPersonaje;
@@ -1569,6 +1570,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer16->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego16->Width * 1.0, pnlJuego16->Height * 1.0);
 		miguel->Dibujar(buffer16->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer16->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego1->Width, pnlJuego1->Height);
+		controladora->DibujarTelarana(buffer16->Graphics, bmpCono1);
 		DibujarDebug(buffer16->Graphics, pnlJuego16);
 		buffer16->Render(gr16);
 	}
@@ -1672,9 +1675,11 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 	case Keys::W: teclaW = true; ultimaDir = 'W'; break;
 	case Keys::S: teclaS = true; ultimaDir = 'S'; break;
 	case Keys::F:
-		if (pnlJuego3->Visible == true) {
-			controladora->Disparar(miguel);
+		if (!teclaF) {
+			controladora->DispararMiguel(miguel);
+			teclaF = true;
 		}
+
 		break;
 	case Keys::F2:
 		modoDebug = !modoDebug;
@@ -1705,6 +1710,7 @@ private: System::Void NivelMiguel_KeyUp(System::Object^ sender, System::Windows:
 	case Keys::D: teclaD = false; break;
 	case Keys::W: teclaW = false; break;
 	case Keys::S: teclaS = false; break;
+	case Keys::F: teclaF = false; break;
 	default: break;
 	}
 }

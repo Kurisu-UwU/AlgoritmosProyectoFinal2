@@ -10,10 +10,14 @@ protected:
     int idX, idY;
     char orientacion;
     int vida;
+    int velocidadOriginal;
+    int tiempoRalentizado;
 public:
     Perseguidor(int x1, int y1, int velocidad, int alto, int ancho, bool exis) : Entidad(x1, y1, velocidad, alto, ancho, exis) {
         idX = idY = 0;
         vida = 20;
+        velocidadOriginal = velocidad;
+        tiempoRalentizado = 0;
     }
     ~Perseguidor() { }
     virtual void Dibujar(Graphics^ g, Bitmap^ bmp) {
@@ -73,4 +77,19 @@ public:
     }
     Rectangle CrearRectangle() {return Rectangle(x, y, anchura, altura); }
     int getVida()  {return vida; }
+
+    void Ralentizar() {
+        dx = max(1, velocidadOriginal / 2);
+        tiempoRalentizado = 180;
+    }
+
+    void ActualizarRalentizacion() {
+        if (tiempoRalentizado > 0) {
+            tiempoRalentizado--;
+
+            if (tiempoRalentizado == 0) {
+                dx = velocidadOriginal;
+            }
+        }
+    }
 };
