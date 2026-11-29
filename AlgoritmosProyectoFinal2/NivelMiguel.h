@@ -798,6 +798,7 @@ protected private:
 		Bitmap^ bmpCerca2;
 		Bitmap^ bmpPeterPorker;
 		Bitmap^ bmpSpiderNoir;
+		Bitmap^ bmpTelaraña;
 
 		NovelaVisual^ novela;
 		MiguelOhara* miguel;
