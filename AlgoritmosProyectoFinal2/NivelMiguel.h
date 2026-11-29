@@ -798,7 +798,7 @@ protected private:
 		Bitmap^ bmpCerca2;
 		Bitmap^ bmpPeterPorker;
 		Bitmap^ bmpSpiderNoir;
-		Bitmap^ bmpTelaraña;
+		Bitmap^ bmpTelarana;
 
 		NovelaVisual^ novela;
 		MiguelOhara* miguel;
@@ -1386,6 +1386,7 @@ private: System::Windows::Forms::Timer^ timerAnimacion;
 		bmpCerca2 = gcnew Bitmap("Imagenes/Cerca2.png");
 		bmpPeterPorker = gcnew Bitmap("Imagenes/PeterPorker.png");
 		bmpSpiderNoir = gcnew Bitmap("Imagenes/SpiderNoir.png");
+		bmpTelarana = gcnew Bitmap("Imagenes/Telarana.png");
 
 		miguel = new MiguelOhara(100, 300, 64, 64, 100, 20, 20, 100, 100, 0, "Miguel", 'S', 1, 1);
 		IrASala(16, 100, 300);
@@ -1442,6 +1443,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer1->Graphics, bmpMiguel);
 		controladora->DibujarManchas(buffer1->Graphics, bmpMancha);
 		controladora->DibujarSolidos(buffer1->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego1->Width, pnlJuego1->Height);
+		controladora->DibujarTelarana(buffer1->Graphics, bmpTelarana);
 		DibujarDebug(buffer1->Graphics, pnlJuego1);
 		buffer1->Render(gr1);
 	}
@@ -1451,6 +1454,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer2->Graphics, bmpMiguel);
 		controladora->DibujarManchas(buffer2->Graphics, bmpMancha);
 		controladora->DibujarSolidos(buffer2->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego2->Width, pnlJuego2->Height);
+		controladora->DibujarTelarana(buffer2->Graphics, bmpTelarana);
 		DibujarDebug(buffer2->Graphics, pnlJuego2);
 		buffer2->Render(gr2);
 	}
@@ -1459,6 +1464,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer3->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego3->Width * 1.0, pnlJuego3->Height * 1.0);
 		miguel->Dibujar(buffer3->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer3->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego3->Width, pnlJuego3->Height);
+		controladora->DibujarTelarana(buffer3->Graphics, bmpTelarana);
 		DibujarDebug(buffer3->Graphics, pnlJuego3);
 		buffer3->Render(gr3);
 	}
@@ -1468,6 +1475,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer4->Graphics, bmpMiguel);
 		DibujarDebug(buffer4->Graphics, pnlJuego4);
 		controladora->DibujarSolidos(buffer4->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego4->Width, pnlJuego4->Height);
+		controladora->DibujarTelarana(buffer4->Graphics, bmpTelarana);
 		buffer4->Render(gr4);
 	}
 
@@ -1476,6 +1485,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer5->Graphics, bmpMiguel);
 		DibujarDebug(buffer5->Graphics, pnlJuego5);
 		controladora->DibujarSolidos(buffer5->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego5->Width, pnlJuego5->Height);
+		controladora->DibujarTelarana(buffer5->Graphics, bmpTelarana);
 		buffer5->Render(gr5);
 	}
 
@@ -1484,6 +1495,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer6->Graphics, bmpMiguel);
 		DibujarDebug(buffer6->Graphics, pnlJuego6);
 		controladora->DibujarSolidos(buffer6->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego6->Width, pnlJuego6->Height);
+		controladora->DibujarTelarana(buffer6->Graphics, bmpTelarana);
 		buffer6->Render(gr6);
 	}
 
@@ -1492,6 +1505,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer7->Graphics, bmpMiguel);
 		DibujarDebug(buffer7->Graphics, pnlJuego7);
 		controladora->DibujarSolidos(buffer7->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego7->Width, pnlJuego7->Height);
+		controladora->DibujarTelarana(buffer7->Graphics, bmpTelarana);
 		buffer7->Render(gr7);
 	}
 
@@ -1500,6 +1515,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer8->Graphics, bmpMiguel);
 		controladora->DibujarManchas(buffer8->Graphics, bmpMancha);
 		controladora->DibujarSolidos(buffer8->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego8->Width, pnlJuego8->Height);
+		controladora->DibujarTelarana(buffer8->Graphics, bmpTelarana);
 		DibujarDebug(buffer8->Graphics, pnlJuego8);
 		buffer8->Render(gr8);
 	}
@@ -1510,6 +1527,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		controladora->DibujarManchas(buffer9->Graphics, bmpMancha);
 		DibujarDebug(buffer9->Graphics, pnlJuego9);
 		controladora->DibujarSolidos(buffer9->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego9->Width, pnlJuego9->Height);
+		controladora->DibujarTelarana(buffer9->Graphics, bmpTelarana);
 		buffer9->Render(gr9);
 	}
 
@@ -1517,6 +1536,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer10->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego10->Width * 1.0, pnlJuego10->Height * 1.0);
 		miguel->Dibujar(buffer10->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer10->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego10->Width, pnlJuego10->Height);
+		controladora->DibujarTelarana(buffer10->Graphics, bmpTelarana);
 		DibujarDebug(buffer10->Graphics, pnlJuego10);
 		buffer10->Render(gr10);
 	}
@@ -1528,6 +1549,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		controladora->DibujarNPC(buffer11->Graphics, bmpPeterPorker);
 		controladora->ActualizarNPC(miguel);
 		controladora->DibujarSolidos(buffer11->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego11->Width, pnlJuego11->Height);
+		controladora->DibujarTelarana(buffer11->Graphics, bmpTelarana);
 		buffer11->Render(gr11);
 	}
 
@@ -1538,6 +1561,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		controladora->DibujarNPC(buffer12->Graphics, bmpSpiderNoir);
 		controladora->ActualizarNPC(miguel);
 		controladora->DibujarSolidos(buffer12->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego12->Width, pnlJuego12->Height);
+		controladora->DibujarTelarana(buffer12->Graphics, bmpTelarana);
 		buffer12->Render(gr12);
 	}
 
@@ -1545,6 +1570,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer13->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego13->Width * 1.0, pnlJuego13->Height * 1.0);
 		miguel->Dibujar(buffer13->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer13->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego13->Width, pnlJuego13->Height);
+		controladora->DibujarTelarana(buffer13->Graphics, bmpTelarana);
 		DibujarDebug(buffer13->Graphics, pnlJuego13);
 		buffer13->Render(gr13);
 	}
@@ -1555,6 +1582,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		controladora->DibujarManchas(buffer14->Graphics, bmpMancha);
 		DibujarDebug(buffer14->Graphics, pnlJuego14);
 		controladora->DibujarSolidos(buffer14->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego14->Width, pnlJuego14->Height);
+		controladora->DibujarTelarana(buffer14->Graphics, bmpTelarana);
 		buffer14->Render(gr14);
 	}
 
@@ -1563,6 +1592,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer15->Graphics, bmpMiguel);
 		controladora->DibujarManchas(buffer15->Graphics, bmpMancha);
 		controladora->DibujarSolidos(buffer15->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego15->Width, pnlJuego15->Height);
+		controladora->DibujarTelarana(buffer15->Graphics, bmpTelarana);
 		DibujarDebug(buffer15->Graphics, pnlJuego15);
 		buffer15->Render(gr15);
 	}
@@ -1571,8 +1602,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer16->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego16->Width * 1.0, pnlJuego16->Height * 1.0);
 		miguel->Dibujar(buffer16->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer16->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-		controladora->ActualizarTelarana(pnlJuego1->Width, pnlJuego1->Height);
-		controladora->DibujarTelarana(buffer16->Graphics, bmpCono1);
+		controladora->ActualizarTelarana(pnlJuego16->Width, pnlJuego16->Height);
+		controladora->DibujarTelarana(buffer16->Graphics, bmpTelarana);
 		DibujarDebug(buffer16->Graphics, pnlJuego16);
 		buffer16->Render(gr16);
 	}
@@ -1581,6 +1612,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer17->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego17->Width * 1.0, pnlJuego17->Height * 1.0);
 		miguel->Dibujar(buffer17->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer17->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego17->Width, pnlJuego17->Height);
+		controladora->DibujarTelarana(buffer17->Graphics, bmpTelarana);
 		DibujarDebug(buffer17->Graphics, pnlJuego17);
 		buffer17->Render(gr17);
 	}
@@ -1590,6 +1623,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer18->Graphics, bmpMiguel);
 		controladora->DibujarManchas(buffer18->Graphics, bmpMancha);
 		controladora->DibujarSolidos(buffer18->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego18->Width, pnlJuego18->Height);
+		controladora->DibujarTelarana(buffer18->Graphics, bmpTelarana);
 		DibujarDebug(buffer18->Graphics, pnlJuego18);
 		buffer18->Render(gr18);
 	}
@@ -1598,6 +1633,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer19->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego19->Width * 1.0, pnlJuego19->Height * 1.0);
 		miguel->Dibujar(buffer19->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer19->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego19->Width, pnlJuego19->Height);
+		controladora->DibujarTelarana(buffer19->Graphics, bmpTelarana);
 		DibujarDebug(buffer19->Graphics, pnlJuego19);
 		buffer19->Render(gr19);
 	}
@@ -1606,6 +1643,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer20->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego20->Width * 1.0, pnlJuego20->Height * 1.0);
 		miguel->Dibujar(buffer20->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer20->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego20->Width, pnlJuego20->Height);
+		controladora->DibujarTelarana(buffer20->Graphics, bmpTelarana);
 		DibujarDebug(buffer20->Graphics, pnlJuego20);
 		buffer20->Render(gr20);
 	}
@@ -1615,6 +1654,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer21->Graphics, bmpMiguel);
 		DibujarDebug(buffer21->Graphics, pnlJuego21);
 		controladora->DibujarSolidos(buffer21->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego21->Width, pnlJuego21->Height);
+		controladora->DibujarTelarana(buffer21->Graphics, bmpTelarana);
 		buffer21->Render(gr21);
 	}
 
@@ -1623,6 +1664,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer22->Graphics, bmpMiguel);
 		controladora->DibujarManchas(buffer22->Graphics, bmpMancha);
 		controladora->DibujarSolidos(buffer22->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego22->Width, pnlJuego22->Height);
+		controladora->DibujarTelarana(buffer22->Graphics, bmpTelarana);
 		DibujarDebug(buffer22->Graphics, pnlJuego22);
 		buffer22->Render(gr22);
 	}
@@ -1631,6 +1674,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer23->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego23->Width * 1.0, pnlJuego23->Height * 1.0);
 		miguel->Dibujar(buffer23->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer23->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego23->Width, pnlJuego23->Height);
+		controladora->DibujarTelarana(buffer23->Graphics, bmpTelarana);
 		DibujarDebug(buffer23->Graphics, pnlJuego23);
 		buffer23->Render(gr23);
 	}
@@ -1640,6 +1685,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		miguel->Dibujar(buffer24->Graphics, bmpMiguel);
 		DibujarDebug(buffer24->Graphics, pnlJuego24);
 		controladora->DibujarSolidos(buffer24->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego24->Width, pnlJuego24->Height);
+		controladora->DibujarTelarana(buffer24->Graphics, bmpTelarana);
 		buffer24->Render(gr24);
 	}
 
@@ -1647,6 +1694,8 @@ private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^
 		buffer25->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego25->Width * 1.0, pnlJuego25->Height * 1.0);
 		miguel->Dibujar(buffer25->Graphics, bmpMiguel);
 		controladora->DibujarSolidos(buffer25->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego25->Width, pnlJuego25->Height);
+		controladora->DibujarTelarana(buffer25->Graphics, bmpTelarana);
 		DibujarDebug(buffer25->Graphics, pnlJuego25);
 		buffer25->Render(gr25);
 	}
