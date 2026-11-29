@@ -644,8 +644,8 @@ namespace AlgoritmosProyectoFinal2 {
 		timerJuego->Interval = MS_POR_FRAME;
 		CargarRecursosPersecucion();
 
-		miles = new MilesMorales(350, 50, 64, 64, 100, 4, 4, 100, 100, 0, "Miles", 'S', 1, 1);
-		gwen = new Gwen(532, 128, 4, 64, 64, true, 0);
+		miles = new MilesMorales(350, 50, 64, 64, 100, 5, 5, 100, 100, 0, "Miles", 'S', 1, 1);
+		gwen = new Gwen(530, 130, 5, 64, 64, true, 0);
 		enemigo1 = new EnemigoPerseguidor(640, 356, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		enemigo2 = new EnemigoPerseguidor(400, 390, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		enemigo3 = new EnemigoPerseguidor(210, 220, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);

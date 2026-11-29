@@ -79,8 +79,8 @@ public:
     int getVida()  {return vida; }
 
     void Ralentizar() {
-        dx = max(1, velocidadOriginal / 2);
-        tiempoRalentizado = 180;
+        dx = max(1, velocidadOriginal / 3);
+        tiempoRalentizado = 30;
     }
 
     void ActualizarRalentizacion() {

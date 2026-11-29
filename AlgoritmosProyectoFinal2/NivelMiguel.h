@@ -131,6 +131,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarPeny(60, 320, 50, 50);
 
@@ -156,6 +157,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -180,6 +182,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -188,7 +191,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 4, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(1200, 0, 30, 840, 4, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel4() {
@@ -197,6 +202,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -209,7 +215,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 3, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 30, 840, 3, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 			controladora->GenerarPuerta(0, 650, 1210, 30, 9, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -219,6 +225,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -245,6 +252,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -257,8 +265,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 7, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 1, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(1200, 0, 30, 840, 7, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 1, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 		}
 
 		void CargarNivel7() {
@@ -267,6 +275,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -275,9 +284,11 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarPosteLuz(480, 200, 60, 15);
 			controladora->AgregarPosteLuz(720, 200, 60, 15);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 8, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 2, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
-			controladora->GenerarPuerta(0, 0, 30, 840, 6, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(1200, 0, 30, 840, 8, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 2, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 30, 840, 6, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel8() {
@@ -286,14 +297,15 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
 			controladora->AgregarMancha(1100, 260, 75, 150);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 7, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1100, 260, 75, 150, 14, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(0, 0, 30, 840, 7, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1100, 260, 75, 150, 14, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel9() {
@@ -302,6 +314,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -312,9 +325,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarPosteLuz(480, 200, 60, 15);
 			controladora->AgregarPosteLuz(720, 200, 60, 15);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 10, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 4, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
-			controladora->GenerarPuerta(35, 260, 75, 150, 15, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1200, 0, 30, 840, 10, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 4, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(35, 260, 75, 150, 15, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel10() {
@@ -323,6 +336,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -335,8 +349,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 1210, 30, 5, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
-			controladora->GenerarPuerta(0, 0, 30, 840, 9, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 1210, 30, 5, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 30, 840, 9, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel11() {
@@ -345,6 +359,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarNPC(300, 260, 30, 50, 20);
 
@@ -372,6 +387,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -382,7 +398,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 13, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(1200, 0, 30, 840, 13, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel13() {
@@ -391,12 +407,15 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 12, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1200, 0, 30, 840, 14, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(0, 0, 30, 840, 12, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1200, 0, 30, 840, 14, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel14() {
@@ -405,6 +424,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -415,9 +435,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarPosteLuz(720, 370, 60, 15);
 			controladora->AgregarPosteLuz(480, 370, 60, 15);
 
-			controladora->GenerarPuerta(1100, 260, 75, 150, 8, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1100, 260, 75, 150, 8, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 			controladora->GenerarPuerta(0, 650, 1210, 30, 19, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
-			controladora->GenerarPuerta(0, 0, 30, 840, 13, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 30, 840, 13, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel15() {
@@ -426,6 +446,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -440,7 +461,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1100, 260, 75, 150, 9, 150, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1100, 260, 75, 150, 9, 150, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 			controladora->GenerarPuerta(0, 650, 1210, 30, 20, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -450,6 +471,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -465,8 +487,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 17, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 11, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(1200, 0, 30, 840, 17, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 11, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 			controladora->GenerarPuerta(0, 650, 1210, 30, 21, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -476,12 +498,13 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 16, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1200, 0, 30, 840, 18, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 30, 840, 16, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1200, 0, 30, 840, 18, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel18() {
@@ -490,6 +513,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarPeny(60, 320, 50, 50);
 
@@ -498,8 +522,8 @@ namespace AlgoritmosProyectoFinal2 {
 
 			controladora->AgregarMancha(1100, 260, 75, 150);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 17, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1100, 260, 75, 150, 1, 150, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(0, 0, 30, 840, 17, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1100, 260, 75, 150, 1, 150, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel19() {
@@ -508,6 +532,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -520,8 +545,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 20, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(0, 0, 1210, 30, 14, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(1200, 0, 30, 840, 20, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(0, 0, 1210, 30, 14, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 		}
 
 		void CargarNivel20() {
@@ -530,6 +555,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -545,8 +571,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 19, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(0, 0, 1210, 30, 15, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 30, 840, 19, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(0, 0, 1210, 30, 15, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 			controladora->GenerarPuerta(0, 650, 1210, 30, 25, 590, 40);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia abajo
 		}
 
@@ -556,6 +582,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -572,7 +599,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 1210, 30, 16, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(0, 0, 1210, 30, 16, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 		}
 
 		void CargarNivel22() {
@@ -581,14 +610,15 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
 			controladora->AgregarMancha(35, 260, 75, 150);
 
-			controladora->GenerarPuerta(1200, 0, 30, 840, 23, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
-			controladora->GenerarPuerta(35, 260, 75, 150, 2, 1000, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
+			controladora->GenerarPuerta(1200, 0, 30, 840, 23, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->GenerarPuerta(35, 260, 75, 150, 2, 1000, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada)
 		}
 
 		void CargarNivel23() {
@@ -597,12 +627,15 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 22, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
-			controladora->GenerarPuerta(1200, 0, 30, 840, 24, 60, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(0, 0, 30, 840, 22, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->GenerarPuerta(1200, 0, 30, 840, 24, 60, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la derecha
 		}
 
 		void CargarNivel24() {
@@ -611,6 +644,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 1210);
@@ -619,7 +653,9 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 30, 840, 23, 1120, 340);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
+			controladora->GenerarPuerta(0, 0, 30, 840, 23, 1100, 300);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia la izquierda
 		}
 
 		void CargarNivel25() {
@@ -628,6 +664,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarObstaculos();
 			controladora->LimpiarObjetos();
 			controladora->LimpiarPuertas();
+			controladora->LimpiarEnemigosMiguel();
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 0, 0, 225, 450);
@@ -640,11 +677,13 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->AgregarCerca2(40, 340, 60, 60);
 			controladora->AgregarCerca2(80, 260, 60, 60);
 
+			controladora->AgregarEnemigoMiguel(new EnemigoPerseguidor(500, 300, 5, 48, 48, true, 0));
+
 			controladora->AgregarConos1(1150, 280, 60, 60);
 			controladora->AgregarConos2(1150, 340, 60, 60);
 			controladora->AgregarConos2(1080, 320, 60, 60);
 
-			controladora->GenerarPuerta(0, 0, 1210, 30, 20, 590, 580);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
+			controladora->GenerarPuerta(0, 0, 1210, 30, 20, 590, 550);   // (x, y, ancho, alto, salaDestino, xLlegada, yLlegada) hacia arriba
 
 		}
 
@@ -823,7 +862,8 @@ namespace AlgoritmosProyectoFinal2 {
 		Bitmap^ bmpCerca2;
 		Bitmap^ bmpPeterPorker;
 		Bitmap^ bmpSpiderNoir;
-		Bitmap^ bmpTelara�a;
+		Bitmap^ bmpTelarana;
+		Bitmap^ bmpEnemigo;
 
 		NovelaVisual^ novela;
 		MiguelOhara* miguel;
@@ -1411,6 +1451,8 @@ namespace AlgoritmosProyectoFinal2 {
 		bmpCerca2 = gcnew Bitmap("Imagenes/Cerca2.png");
 		bmpPeterPorker = gcnew Bitmap("Imagenes/PeterPorker.png");
 		bmpSpiderNoir = gcnew Bitmap("Imagenes/SpiderNoir.png");
+		bmpTelarana = gcnew Bitmap("Imagenes/Telarana.png");
+		bmpEnemigo = gcnew Bitmap("Imagenes/Robotsito.png");
 
 		miguel = new MiguelOhara(100, 300, 64, 64, 100, 20, 20, 100, 100, 0, "Miguel", 'S', 1, 1);
 		IrASala(16, 100, 300);
@@ -1462,219 +1504,299 @@ namespace AlgoritmosProyectoFinal2 {
 		bufferp->Graphics->DrawImage(bmpPanelControl, 0, 0, pnlDeControl->Width * 1.0, pnlDeControl->Height * 1.0);
 		if (!(novela != nullptr && novela->EstaActivo())) bufferp->Render(grp);
 
-		if (pnlJuego1->Visible == true) {
-			buffer1->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego1->Width * 1.0, pnlJuego1->Height * 1.0);
-			miguel->Dibujar(buffer1->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer1->Graphics, bmpMancha);
-			controladora->DibujarSolidos(buffer1->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer1->Graphics, pnlJuego1);
-			buffer1->Render(gr1);
-		}
+	if (pnlJuego1->Visible == true) {
+		buffer1->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego1->Width * 1.0, pnlJuego1->Height * 1.0);
+		miguel->Dibujar(buffer1->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer1->Graphics, bmpMancha);
+		controladora->DibujarSolidos(buffer1->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego1->Width, pnlJuego1->Height);
+		controladora->DibujarTelarana(buffer1->Graphics, bmpTelarana);
+		DibujarDebug(buffer1->Graphics, pnlJuego1);
+		buffer1->Render(gr1);
+	}
 
-		if (pnlJuego2->Visible == true) {
-			buffer2->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego2->Width * 1.0, pnlJuego2->Height * 1.0);
-			miguel->Dibujar(buffer2->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer2->Graphics, bmpMancha);
-			controladora->DibujarSolidos(buffer2->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer2->Graphics, pnlJuego2);
-			buffer2->Render(gr2);
-		}
+	if (pnlJuego2->Visible == true) {
+		buffer2->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego2->Width * 1.0, pnlJuego2->Height * 1.0);
+		miguel->Dibujar(buffer2->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer2->Graphics, bmpMancha);
+		controladora->DibujarSolidos(buffer2->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego2->Width, pnlJuego2->Height);
+		controladora->DibujarTelarana(buffer2->Graphics, bmpTelarana);
+		DibujarDebug(buffer2->Graphics, pnlJuego2);
+		buffer2->Render(gr2);
+	}
 
-		if (pnlJuego3->Visible == true) {
-			buffer3->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego3->Width * 1.0, pnlJuego3->Height * 1.0);
-			miguel->Dibujar(buffer3->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer3->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer3->Graphics, pnlJuego3);
-			buffer3->Render(gr3);
-		}
+	if (pnlJuego3->Visible == true) {
+		buffer3->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego3->Width * 1.0, pnlJuego3->Height * 1.0);
+		miguel->Dibujar(buffer3->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer3->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego3->Width, pnlJuego3->Height);
 
-		if (pnlJuego4->Visible == true) {
-			buffer4->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego4->Width * 1.0, pnlJuego4->Height * 1.0);
-			miguel->Dibujar(buffer4->Graphics, bmpMiguel);
-			DibujarDebug(buffer4->Graphics, pnlJuego4);
-			controladora->DibujarSolidos(buffer4->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer4->Render(gr4);
-		}
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer3->Graphics, bmpEnemigo);
 
-		if (pnlJuego5->Visible == true) {
-			buffer5->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego5->Width * 1.0, pnlJuego5->Height * 1.0);
-			miguel->Dibujar(buffer5->Graphics, bmpMiguel);
-			DibujarDebug(buffer5->Graphics, pnlJuego5);
-			controladora->DibujarSolidos(buffer5->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer5->Render(gr5);
-		}
+		controladora->DibujarTelarana(buffer3->Graphics, bmpTelarana);
+		DibujarDebug(buffer3->Graphics, pnlJuego3);
+		buffer3->Render(gr3);
+	}
 
-		if (pnlJuego6->Visible == true) {
-			buffer6->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego6->Width * 1.0, pnlJuego6->Height * 1.0);
-			miguel->Dibujar(buffer6->Graphics, bmpMiguel);
-			DibujarDebug(buffer6->Graphics, pnlJuego6);
-			controladora->DibujarSolidos(buffer6->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer6->Render(gr6);
-		}
+	if (pnlJuego4->Visible == true) {
+		buffer4->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego4->Width * 1.0, pnlJuego4->Height * 1.0);
+		miguel->Dibujar(buffer4->Graphics, bmpMiguel);
+		DibujarDebug(buffer4->Graphics, pnlJuego4);
+		controladora->DibujarSolidos(buffer4->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego4->Width, pnlJuego4->Height);
 
-		if (pnlJuego7->Visible == true) {
-			buffer7->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego7->Width * 1.0, pnlJuego7->Height * 1.0);
-			miguel->Dibujar(buffer7->Graphics, bmpMiguel);
-			DibujarDebug(buffer7->Graphics, pnlJuego7);
-			controladora->DibujarSolidos(buffer7->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer7->Render(gr7);
-		}
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer4->Graphics, bmpEnemigo);
 
-		if (pnlJuego8->Visible == true) {
-			buffer8->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego8->Width * 1.0, pnlJuego8->Height * 1.0);
-			miguel->Dibujar(buffer8->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer8->Graphics, bmpMancha);
-			controladora->DibujarSolidos(buffer8->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer8->Graphics, pnlJuego8);
-			buffer8->Render(gr8);
-		}
+		controladora->DibujarTelarana(buffer4->Graphics, bmpTelarana);
+		buffer4->Render(gr4);
+	}
 
-		if (pnlJuego9->Visible == true) {
-			buffer9->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego9->Width * 1.0, pnlJuego9->Height * 1.0);
-			miguel->Dibujar(buffer9->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer9->Graphics, bmpMancha);
-			DibujarDebug(buffer9->Graphics, pnlJuego9);
-			controladora->DibujarSolidos(buffer9->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer9->Render(gr9);
-		}
+	if (pnlJuego5->Visible == true) {
+		buffer5->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego5->Width * 1.0, pnlJuego5->Height * 1.0);
+		miguel->Dibujar(buffer5->Graphics, bmpMiguel);
+		DibujarDebug(buffer5->Graphics, pnlJuego5);
+		controladora->DibujarSolidos(buffer5->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego5->Width, pnlJuego5->Height);
+		controladora->DibujarTelarana(buffer5->Graphics, bmpTelarana);
+		buffer5->Render(gr5);
+	}
 
-		if (pnlJuego10->Visible == true) {
-			buffer10->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego10->Width * 1.0, pnlJuego10->Height * 1.0);
-			miguel->Dibujar(buffer10->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer10->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer10->Graphics, pnlJuego10);
-			buffer10->Render(gr10);
-		}
+	if (pnlJuego6->Visible == true) {
+		buffer6->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego6->Width * 1.0, pnlJuego6->Height * 1.0);
+		miguel->Dibujar(buffer6->Graphics, bmpMiguel);
+		DibujarDebug(buffer6->Graphics, pnlJuego6);
+		controladora->DibujarSolidos(buffer6->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego6->Width, pnlJuego6->Height);
+		controladora->DibujarTelarana(buffer6->Graphics, bmpTelarana);
+		buffer6->Render(gr6);
+	}
 
-		if (pnlJuego11->Visible == true) {
-			buffer11->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego11->Width * 1.0, pnlJuego11->Height * 1.0);
-			miguel->Dibujar(buffer11->Graphics, bmpMiguel);
-			DibujarDebug(buffer11->Graphics, pnlJuego11);
-			controladora->DibujarNPC(buffer11->Graphics, bmpPeterPorker);
-			controladora->ActualizarNPC(miguel);
-			controladora->DibujarSolidos(buffer11->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer11->Render(gr11);
-		}
+	if (pnlJuego7->Visible == true) {
+		buffer7->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego7->Width * 1.0, pnlJuego7->Height * 1.0);
+		miguel->Dibujar(buffer7->Graphics, bmpMiguel);
+		DibujarDebug(buffer7->Graphics, pnlJuego7);
+		controladora->DibujarSolidos(buffer7->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 
-		if (pnlJuego12->Visible == true) {
-			buffer12->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego12->Width * 1.0, pnlJuego12->Height * 1.0);
-			miguel->Dibujar(buffer12->Graphics, bmpMiguel);
-			DibujarDebug(buffer12->Graphics, pnlJuego12);
-			controladora->DibujarNPC(buffer12->Graphics, bmpSpiderNoir);
-			controladora->ActualizarNPC(miguel);
-			controladora->DibujarSolidos(buffer12->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer12->Render(gr12);
-		}
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer7->Graphics, bmpEnemigo);
 
-		if (pnlJuego13->Visible == true) {
-			buffer13->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego13->Width * 1.0, pnlJuego13->Height * 1.0);
-			miguel->Dibujar(buffer13->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer13->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer13->Graphics, pnlJuego13);
-			buffer13->Render(gr13);
-		}
+		controladora->ActualizarTelarana(pnlJuego7->Width, pnlJuego7->Height);
+		controladora->DibujarTelarana(buffer7->Graphics, bmpTelarana);
+		buffer7->Render(gr7);
+	}
 
-		if (pnlJuego14->Visible == true) {
-			buffer14->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego14->Width * 1.0, pnlJuego14->Height * 1.0);
-			miguel->Dibujar(buffer14->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer14->Graphics, bmpMancha);
-			DibujarDebug(buffer14->Graphics, pnlJuego14);
-			controladora->DibujarSolidos(buffer14->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer14->Render(gr14);
-		}
+	if (pnlJuego8->Visible == true) {
+		buffer8->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego8->Width * 1.0, pnlJuego8->Height * 1.0);
+		miguel->Dibujar(buffer8->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer8->Graphics, bmpMancha);
+		controladora->DibujarSolidos(buffer8->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego8->Width, pnlJuego8->Height);
+		controladora->DibujarTelarana(buffer8->Graphics, bmpTelarana);
+		DibujarDebug(buffer8->Graphics, pnlJuego8);
+		buffer8->Render(gr8);
+	}
 
-		if (pnlJuego15->Visible == true) {
-			buffer15->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego15->Width * 1.0, pnlJuego15->Height * 1.0);
-			miguel->Dibujar(buffer15->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer15->Graphics, bmpMancha);
-			controladora->DibujarSolidos(buffer15->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer15->Graphics, pnlJuego15);
-			buffer15->Render(gr15);
-		}
+	if (pnlJuego9->Visible == true) {
+		buffer9->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego9->Width * 1.0, pnlJuego9->Height * 1.0);
+		miguel->Dibujar(buffer9->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer9->Graphics, bmpMancha);
+		DibujarDebug(buffer9->Graphics, pnlJuego9);
+		controladora->DibujarSolidos(buffer9->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego9->Width, pnlJuego9->Height);
+		controladora->DibujarTelarana(buffer9->Graphics, bmpTelarana);
+		buffer9->Render(gr9);
+	}
 
-		if (pnlJuego16->Visible == true) {
-			buffer16->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego16->Width * 1.0, pnlJuego16->Height * 1.0);
-			miguel->Dibujar(buffer16->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer16->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			controladora->ActualizarTelarana(pnlJuego1->Width, pnlJuego1->Height);
-			controladora->DibujarTelarana(buffer16->Graphics, bmpCono1);
-			DibujarDebug(buffer16->Graphics, pnlJuego16);
-			buffer16->Render(gr16);
-		}
+	if (pnlJuego10->Visible == true) {
+		buffer10->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego10->Width * 1.0, pnlJuego10->Height * 1.0);
+		miguel->Dibujar(buffer10->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer10->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego10->Width, pnlJuego10->Height);
+		controladora->DibujarTelarana(buffer10->Graphics, bmpTelarana);
+		DibujarDebug(buffer10->Graphics, pnlJuego10);
+		buffer10->Render(gr10);
+	}
 
-		if (pnlJuego17->Visible == true) {
-			buffer17->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego17->Width * 1.0, pnlJuego17->Height * 1.0);
-			miguel->Dibujar(buffer17->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer17->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer17->Graphics, pnlJuego17);
-			buffer17->Render(gr17);
-		}
+	if (pnlJuego11->Visible == true) {
+		buffer11->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego11->Width * 1.0, pnlJuego11->Height * 1.0);
+		miguel->Dibujar(buffer11->Graphics, bmpMiguel);
+		DibujarDebug(buffer11->Graphics, pnlJuego11);
+		controladora->DibujarNPC(buffer11->Graphics, bmpPeterPorker);
+		controladora->ActualizarNPC(miguel);
+		controladora->DibujarSolidos(buffer11->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego11->Width, pnlJuego11->Height);
+		controladora->DibujarTelarana(buffer11->Graphics, bmpTelarana);
+		buffer11->Render(gr11);
+	}
 
-		if (pnlJuego18->Visible == true) {
-			buffer18->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego18->Width * 1.0, pnlJuego18->Height * 1.0);
-			miguel->Dibujar(buffer18->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer18->Graphics, bmpMancha);
-			controladora->DibujarSolidos(buffer18->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer18->Graphics, pnlJuego18);
-			buffer18->Render(gr18);
-		}
+	if (pnlJuego12->Visible == true) {
+		buffer12->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego12->Width * 1.0, pnlJuego12->Height * 1.0);
+		miguel->Dibujar(buffer12->Graphics, bmpMiguel);
+		DibujarDebug(buffer12->Graphics, pnlJuego12);
+		controladora->DibujarNPC(buffer12->Graphics, bmpSpiderNoir);
+		controladora->ActualizarNPC(miguel);
+		controladora->DibujarSolidos(buffer12->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego12->Width, pnlJuego12->Height);
+		controladora->DibujarTelarana(buffer12->Graphics, bmpTelarana);
+		buffer12->Render(gr12);
+	}
 
-		if (pnlJuego19->Visible == true) {
-			buffer19->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego19->Width * 1.0, pnlJuego19->Height * 1.0);
-			miguel->Dibujar(buffer19->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer19->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer19->Graphics, pnlJuego19);
-			buffer19->Render(gr19);
-		}
+	if (pnlJuego13->Visible == true) {
+		buffer13->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego13->Width * 1.0, pnlJuego13->Height * 1.0);
+		miguel->Dibujar(buffer13->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer13->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego13->Width, pnlJuego13->Height);
 
-		if (pnlJuego20->Visible == true) {
-			buffer20->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego20->Width * 1.0, pnlJuego20->Height * 1.0);
-			miguel->Dibujar(buffer20->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer20->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer20->Graphics, pnlJuego20);
-			buffer20->Render(gr20);
-		}
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer13->Graphics, bmpEnemigo);
 
-		if (pnlJuego21->Visible == true) {
-			buffer21->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego21->Width * 1.0, pnlJuego21->Height * 1.0);
-			miguel->Dibujar(buffer21->Graphics, bmpMiguel);
-			DibujarDebug(buffer21->Graphics, pnlJuego21);
-			controladora->DibujarSolidos(buffer21->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer21->Render(gr21);
-		}
+		controladora->DibujarTelarana(buffer13->Graphics, bmpTelarana);
+		DibujarDebug(buffer13->Graphics, pnlJuego13);
+		buffer13->Render(gr13);
+	}
 
-		if (pnlJuego22->Visible == true) {
-			buffer22->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego22->Width * 1.0, pnlJuego22->Height * 1.0);
-			miguel->Dibujar(buffer22->Graphics, bmpMiguel);
-			controladora->DibujarManchas(buffer22->Graphics, bmpMancha);
-			controladora->DibujarSolidos(buffer22->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer22->Graphics, pnlJuego22);
-			buffer22->Render(gr22);
-		}
+	if (pnlJuego14->Visible == true) {
+		buffer14->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego14->Width * 1.0, pnlJuego14->Height * 1.0);
+		miguel->Dibujar(buffer14->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer14->Graphics, bmpMancha);
+		DibujarDebug(buffer14->Graphics, pnlJuego14);
+		controladora->DibujarSolidos(buffer14->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego14->Width, pnlJuego14->Height);
+		controladora->DibujarTelarana(buffer14->Graphics, bmpTelarana);
+		buffer14->Render(gr14);
+	}
 
-		if (pnlJuego23->Visible == true) {
-			buffer23->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego23->Width * 1.0, pnlJuego23->Height * 1.0);
-			miguel->Dibujar(buffer23->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer23->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer23->Graphics, pnlJuego23);
-			buffer23->Render(gr23);
-		}
+	if (pnlJuego15->Visible == true) {
+		buffer15->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego15->Width * 1.0, pnlJuego15->Height * 1.0);
+		miguel->Dibujar(buffer15->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer15->Graphics, bmpMancha);
+		controladora->DibujarSolidos(buffer15->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego15->Width, pnlJuego15->Height);
+		controladora->DibujarTelarana(buffer15->Graphics, bmpTelarana);
+		DibujarDebug(buffer15->Graphics, pnlJuego15);
+		buffer15->Render(gr15);
+	}
 
-		if (pnlJuego24->Visible == true) {
-			buffer24->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego24->Width * 1.0, pnlJuego24->Height * 1.0);
-			miguel->Dibujar(buffer24->Graphics, bmpMiguel);
-			DibujarDebug(buffer24->Graphics, pnlJuego24);
-			controladora->DibujarSolidos(buffer24->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			buffer24->Render(gr24);
-		}
+	if (pnlJuego16->Visible == true) {
+		buffer16->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego16->Width * 1.0, pnlJuego16->Height * 1.0);
+		miguel->Dibujar(buffer16->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer16->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego16->Width, pnlJuego16->Height);
+		controladora->DibujarTelarana(buffer16->Graphics, bmpTelarana);
+		DibujarDebug(buffer16->Graphics, pnlJuego16);
+		buffer16->Render(gr16);
+	}
 
-		if (pnlJuego25->Visible == true) {
-			buffer25->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego25->Width * 1.0, pnlJuego25->Height * 1.0);
-			miguel->Dibujar(buffer25->Graphics, bmpMiguel);
-			controladora->DibujarSolidos(buffer25->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
-			DibujarDebug(buffer25->Graphics, pnlJuego25);
-			buffer25->Render(gr25);
-		}
+	if (pnlJuego17->Visible == true) {
+		buffer17->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego17->Width * 1.0, pnlJuego17->Height * 1.0);
+		miguel->Dibujar(buffer17->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer17->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego17->Width, pnlJuego17->Height);
+		controladora->DibujarTelarana(buffer17->Graphics, bmpTelarana);
+		DibujarDebug(buffer17->Graphics, pnlJuego17);
+		buffer17->Render(gr17);
+	}
+
+	if (pnlJuego18->Visible == true) {
+		buffer18->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego18->Width * 1.0, pnlJuego18->Height * 1.0);
+		miguel->Dibujar(buffer18->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer18->Graphics, bmpMancha);
+		controladora->DibujarSolidos(buffer18->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego18->Width, pnlJuego18->Height);
+		controladora->DibujarTelarana(buffer18->Graphics, bmpTelarana);
+		DibujarDebug(buffer18->Graphics, pnlJuego18);
+		buffer18->Render(gr18);
+	}
+
+	if (pnlJuego19->Visible == true) {
+		buffer19->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego19->Width * 1.0, pnlJuego19->Height * 1.0);
+		miguel->Dibujar(buffer19->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer19->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego19->Width, pnlJuego19->Height);
+		controladora->DibujarTelarana(buffer19->Graphics, bmpTelarana);
+		DibujarDebug(buffer19->Graphics, pnlJuego19);
+		buffer19->Render(gr19);
+	}
+
+	if (pnlJuego20->Visible == true) {
+		buffer20->Graphics->DrawImage(bmpMapa1, 0, 0, pnlJuego20->Width * 1.0, pnlJuego20->Height * 1.0);
+		miguel->Dibujar(buffer20->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer20->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego20->Width, pnlJuego20->Height);
+		controladora->DibujarTelarana(buffer20->Graphics, bmpTelarana);
+		DibujarDebug(buffer20->Graphics, pnlJuego20);
+		buffer20->Render(gr20);
+	}
+
+	if (pnlJuego21->Visible == true) {
+		buffer21->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego21->Width * 1.0, pnlJuego21->Height * 1.0);
+		miguel->Dibujar(buffer21->Graphics, bmpMiguel);
+		DibujarDebug(buffer21->Graphics, pnlJuego21);
+		controladora->DibujarSolidos(buffer21->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego21->Width, pnlJuego21->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer21->Graphics,bmpEnemigo);
+
+		controladora->DibujarTelarana(buffer21->Graphics, bmpTelarana);
+		buffer21->Render(gr21);
+	}
+
+	if (pnlJuego22->Visible == true) {
+		buffer22->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego22->Width * 1.0, pnlJuego22->Height * 1.0);
+		miguel->Dibujar(buffer22->Graphics, bmpMiguel);
+		controladora->DibujarManchas(buffer22->Graphics, bmpMancha);
+		controladora->DibujarSolidos(buffer22->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego22->Width, pnlJuego22->Height);
+		controladora->DibujarTelarana(buffer22->Graphics, bmpTelarana);
+		DibujarDebug(buffer22->Graphics, pnlJuego22);
+		buffer22->Render(gr22);
+	}
+
+	if (pnlJuego23->Visible == true) {
+		buffer23->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego23->Width * 1.0, pnlJuego23->Height * 1.0);
+		miguel->Dibujar(buffer23->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer23->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego23->Width, pnlJuego23->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer23->Graphics, bmpEnemigo);
+
+		controladora->DibujarTelarana(buffer23->Graphics, bmpTelarana);
+		DibujarDebug(buffer23->Graphics, pnlJuego23);
+		buffer23->Render(gr23);
+	}
+
+	if (pnlJuego24->Visible == true) {
+		buffer24->Graphics->DrawImage(bmpMapa4, 0, 0, pnlJuego24->Width * 1.0, pnlJuego24->Height * 1.0);
+		miguel->Dibujar(buffer24->Graphics, bmpMiguel);
+		DibujarDebug(buffer24->Graphics, pnlJuego24);
+		controladora->DibujarSolidos(buffer24->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego24->Width, pnlJuego24->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer24->Graphics, bmpEnemigo);
+
+		controladora->DibujarTelarana(buffer24->Graphics, bmpTelarana);
+		buffer24->Render(gr24);
+	}
+
+	if (pnlJuego25->Visible == true) {
+		buffer25->Graphics->DrawImage(bmpMapa3, 0, 0, pnlJuego25->Width * 1.0, pnlJuego25->Height * 1.0);
+		miguel->Dibujar(buffer25->Graphics, bmpMiguel);
+		controladora->DibujarSolidos(buffer25->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
+		controladora->ActualizarTelarana(pnlJuego25->Width, pnlJuego25->Height);
+
+		controladora->ActualizarEnemigosMiguel(miguel);
+		controladora->DibujarEnemigosMiguel(buffer25->Graphics, bmpEnemigo);
+
+		controladora->DibujarTelarana(buffer25->Graphics, bmpTelarana);
+		DibujarDebug(buffer25->Graphics, pnlJuego25);
+		buffer25->Render(gr25);
+	}
 
 		bufferp->Render(grp);
 
@@ -1684,28 +1806,31 @@ namespace AlgoritmosProyectoFinal2 {
 		lblLejania->Text = "Lejania a Miles: ";
 		if (miguel->getVida() <= 0) { TerminarNivel(false); return; }
 
+}
+private: System::Void timerAnimacion_Tick(System::Object^ sender, System::EventArgs^ e) {
+	miguel->ProtaAnimacion();
+}
+private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
+	if (novela != nullptr && novela->EstaActivo()) {
+		novela->ProcesarTecla(e->KeyCode);
+		e->SuppressKeyPress = true;
+		return;
 	}
-	private: System::Void timerAnimacion_Tick(System::Object^ sender, System::EventArgs^ e) {
-		miguel->ProtaAnimacion();
-	}
-	private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
-		if (novela != nullptr && novela->EstaActivo()) {
-			novela->ProcesarTecla(e->KeyCode);
-			e->SuppressKeyPress = true;
-			return;
+	int xAnterior = miguel->GetPX();
+	int yAnterior = miguel->GetPY();
+	switch (e->KeyCode) {
+	case Keys::A: teclaA = true; ultimaDir = 'A'; break;
+	case Keys::D: teclaD = true; ultimaDir = 'D'; break;
+	case Keys::W: teclaW = true; ultimaDir = 'W'; break;
+	case Keys::S: teclaS = true; ultimaDir = 'S'; break;
+	case Keys::Space:
+		controladora->AtacarEnemigosMiguel(miguel);
+		break;
+	case Keys::F:
+		if (!teclaF) {
+			controladora->DispararMiguel(miguel);
+			teclaF = true;
 		}
-		int xAnterior = miguel->GetPX();
-		int yAnterior = miguel->GetPY();
-		switch (e->KeyCode) {
-		case Keys::A: teclaA = true; ultimaDir = 'A'; break;
-		case Keys::D: teclaD = true; ultimaDir = 'D'; break;
-		case Keys::W: teclaW = true; ultimaDir = 'W'; break;
-		case Keys::S: teclaS = true; ultimaDir = 'S'; break;
-		case Keys::F:
-			if (!teclaF) {
-				controladora->DispararMiguel(miguel);
-				teclaF = true;
-			}
 
 			break;
 		case Keys::F7: TerminarNivel(true); return;    // PRUEBA: ver la pantalla de victoria (borrar al terminar)

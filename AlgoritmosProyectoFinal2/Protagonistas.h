@@ -69,7 +69,7 @@ public:
 
 	void Dibujar(Graphics^ g, Bitmap^ bmp) {
 		System::Drawing::Rectangle sectionshow = System::Drawing::Rectangle(idX * ancho, idY * alto, ancho, alto);
-		System::Drawing::Rectangle zoom = System::Drawing::Rectangle(x, y, ancho*1.5, alto*1.5);
+		System::Drawing::Rectangle zoom = System::Drawing::Rectangle(x, y, ancho*1.3, alto*1.3);
 		g->DrawImage(bmp, zoom, sectionshow, GraphicsUnit::Pixel);
 	}
 
@@ -121,7 +121,7 @@ public:
 		if (idX > 15) idX = 0;
 	}
 	virtual Rectangle CrearRectangle() {
-		return Rectangle(x, y, ancho*1.5, alto*1.5);
+		return Rectangle(x, y, ancho*1.3, alto*1.3);
 	}
 	int getVida() {
 		return vida;

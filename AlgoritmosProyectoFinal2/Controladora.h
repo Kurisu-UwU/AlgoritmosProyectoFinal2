@@ -17,6 +17,8 @@
 #include "Muro.h"
 #include "PlacaPresion.h"
 #include "NPC.h"
+#include "EnemigoPerseguidor.h"
+#include "MiguelOhara.h"
 
 using namespace std;
 
@@ -42,6 +44,7 @@ private:
     vector<Muro*> Conos1;
     vector<Muro*> Conos2;
     vector<Proyectil*> telarana;
+    vector<EnemigoPerseguidor*> enemigosMiguel;
     NPC* npc;
     int contadorProyectiles;
     int intervaloProyectiles;
@@ -204,34 +207,23 @@ public:
 
         for (int i = 0; i < telarana.size(); i++) {
             telarana[i]->Mover();
-            Rectangle rect = telarana[i]->CrearRectangle();
-            bool eliminar = false;
-            for (int j = 0; j < seguidores.size(); j++) {
-                if (seguidores[j]->GetExistencia() &&
-                    rect.IntersectsWith(seguidores[j]->CrearRectangle())) {
-
-                    seguidores[j]->Ralentizar();
-                    eliminar = true;
+            Rectangle rectProyectil = telarana[i]->CrearRectangle();
+            for (int j = 0; j < enemigosMiguel.size(); j++) {
+                if (enemigosMiguel[j]->GetExistencia() && rectProyectil.IntersectsWith(enemigosMiguel[j]->CrearRectangle())) {
+                    enemigosMiguel[j]->Ralentizar();
+                    telarana[i]->SetExsistencia(false);
                     break;
                 }
             }
-            if (!eliminar && ColisionTelarana(rect)) {
-                eliminar = true;
+            for (int j = 0; j < obstaculos.size(); j++) {
+                if (telarana[i]->GetExistencia() && rectProyectil.IntersectsWith(obstaculos[j]->CrearRectangle())) {
+                    telarana[i]->SetExsistencia(false);
+                    break;
+                }
             }
-            if (telarana[i]->GetX() < 0 ||
-                telarana[i]->GetY() < 0 ||
-                rect.Right > ancho ||
-                rect.Bottom > alto) {
-
-                eliminar = true;
-            }
-            if (eliminar) {
-
+            if (!telarana[i]->GetExistencia() || telarana[i]->GetX() < 0 || telarana[i]->GetY() < 0 || telarana[i]->GetX() > ancho || telarana[i]->GetY() > alto) {
                 delete telarana[i];
-
-                telarana.erase(
-                    telarana.begin() + i
-                );
+                telarana.erase(telarana.begin() + i);
                 i--;
             }
         }
@@ -289,6 +281,78 @@ public:
     void DibujarSeguidores(Graphics^ g, Bitmap^ bmp) {
         for (int i = 0; i < seguidores.size(); i++) {
             seguidores[i]->Dibujar(g, bmp);
+        }
+    }
+
+    // =====================================
+    // ENEMIGOS PERSEGUIDORES DE NIVEL MIGUEL
+    // =====================================
+
+    void AgregarEnemigoMiguel(EnemigoPerseguidor* enemigo) {
+        enemigosMiguel.push_back(enemigo);
+    }
+
+    void ActualizarEnemigosMiguel(Protagonista* protagonista) {
+        for (int i = 0; i < enemigosMiguel.size(); i++) {
+
+            if (enemigosMiguel[i]->GetExistencia()) {
+                enemigosMiguel[i]->Perseguir(protagonista, obstaculos);
+
+                enemigosMiguel[i]->ActualizarRalentizacion();
+            }
+        }
+    }
+
+    void DibujarEnemigosMiguel(Graphics^ g, Bitmap^ bmp) {
+        for (int i = 0; i < enemigosMiguel.size(); i++) {
+
+            if (enemigosMiguel[i]->GetExistencia()) {
+                enemigosMiguel[i]->Dibujar(g, bmp);
+            }
+        }
+    }
+
+    void LimpiarEnemigosMiguel() {
+
+        for (int i = 0; i < enemigosMiguel.size(); i++) {
+            delete enemigosMiguel[i];
+        }
+
+        enemigosMiguel.clear();
+    }
+
+    void AtacarEnemigosMiguel(MiguelOhara* miguel) {
+
+        int x = miguel->GetPX();
+        int y = miguel->GetPY();
+
+        int ancho = miguel->GetAncho();
+        int alto = miguel->GetAlto();
+
+        int alcance = 50;
+
+        Rectangle areaAtaque;
+
+        switch (miguel->GetMirada()) {
+
+        case 'A':
+            areaAtaque = Rectangle(x - alcance, y + alto / 4, alcance, alto / 2);
+            break;
+        case 'D':
+            areaAtaque = Rectangle( x + ancho, y + alto / 4, alcance, alto / 2);
+            break;
+        case 'W':
+            areaAtaque = Rectangle( x + ancho / 4, y - alcance, ancho / 2, alcance);
+            break;
+        case 'S':
+            areaAtaque = Rectangle( x + ancho / 4, y + alto, ancho / 2, alcance);
+            break;
+        }
+        for (int i = 0; i < enemigosMiguel.size(); i++) {
+
+            if (enemigosMiguel[i]->GetExistencia() && areaAtaque.IntersectsWith( enemigosMiguel[i]->CrearRectangle())) {
+                enemigosMiguel[i]->RecibirDanio(10);
+            }
         }
     }
 
