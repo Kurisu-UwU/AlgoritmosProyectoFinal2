@@ -230,6 +230,8 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarPuertas();
 			controladora->LimpiarEnemigosMiguel();
 
+			controladora->GenerarNPC(500, 260, 40, 70, 20);
+
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
 			controladora->GenerarObstaculo(760, 415, 0, 225, 450);
@@ -868,6 +870,7 @@ namespace AlgoritmosProyectoFinal2 {
 		Bitmap^ bmpTelarana;
 		Bitmap^ bmpEnemigo;
 		Bitmap^ bmpPavitr;
+		Bitmap^ bmpSoloMiles;
 
 		NovelaVisual^ novela;
 		MiguelOhara* miguel;
@@ -1458,6 +1461,7 @@ namespace AlgoritmosProyectoFinal2 {
 		bmpTelarana = gcnew Bitmap("Imagenes/Telarana.png");
 		bmpEnemigo = gcnew Bitmap("Imagenes/Robotsito.png");
 		bmpPavitr = gcnew Bitmap("Imagenes/Pavitr.png");
+		bmpSoloMiles = gcnew Bitmap("Imagenes/SoloMiles.png");
 
 		miguel = new MiguelOhara(150, 300, 64, 64, 100, 20, 20, 100, 100, 0, "Miguel", 'S', 1, 1);
 		IrASala(16, 150, 300);
@@ -1565,6 +1569,8 @@ namespace AlgoritmosProyectoFinal2 {
 		buffer5->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego5->Width * 1.0, pnlJuego5->Height * 1.0);
 		miguel->Dibujar(buffer5->Graphics, bmpMiguel);
 		DibujarDebug(buffer5->Graphics, pnlJuego5);
+		controladora->DibujarNPC(buffer5->Graphics, bmpSoloMiles);
+		controladora->ActualizarNPC(miguel);
 		controladora->DibujarSolidos(buffer5->Graphics, bmpLuz, bmpCono1, bmpCono2, bmpCerca1, bmpCerca2);
 		controladora->ActualizarTelarana(pnlJuego5->Width, pnlJuego5->Height);
 		controladora->DibujarTelarana(buffer5->Graphics, bmpTelarana);
@@ -1843,6 +1849,10 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 			}
 			else if (salaActual == 2) {
 				novela->Iniciar(10);
+			}
+			else if (salaActual == 5) {
+				novela->Iniciar(10);
+				TerminarNivel(false); return;
 			}
 		}
 
