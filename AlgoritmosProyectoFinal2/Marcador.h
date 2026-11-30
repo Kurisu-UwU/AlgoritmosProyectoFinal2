@@ -30,7 +30,7 @@ namespace AlgoritmosProyectoFinal2 {
 			lblTitulo->AutoSize = true;
 			lblTitulo->Font = gcnew System::Drawing::Font("Comic Sans MS", 22.0f, FontStyle::Bold);
 			lblTitulo->ForeColor = Color::Lime;
-			lblTitulo->Text = "MARCADOR";
+			lblTitulo->Text = "RANKING";
 			lblTitulo->Location = System::Drawing::Point(170, 20);
 
 			lblLista = gcnew Label();
@@ -86,7 +86,7 @@ namespace AlgoritmosProyectoFinal2 {
 		// Marcador
 		// 
 		this->ClientSize = System::Drawing::Size(284, 261);
-		this->Name = L"Marcador";
+		this->Name = L"RANKING";
 		this->Load += gcnew System::EventHandler(this, &Marcador::Marcador_Load);
 		this->ResumeLayout(false);
 	}

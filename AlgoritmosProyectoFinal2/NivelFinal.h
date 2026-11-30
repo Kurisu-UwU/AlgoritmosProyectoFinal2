@@ -270,7 +270,6 @@ namespace AlgoritmosProyectoFinal2 {
 		this->Name = L"NivelFinal";
 		this->Load += gcnew System::EventHandler(this, &NivelFinal::NivelFinal_Load_1);
 		this->ResumeLayout(false);
-
 	}
 private: System::Void NivelFinal_Load_1(System::Object^ sender, System::EventArgs^ e) {
 	}
