@@ -210,6 +210,7 @@ public:
             Rectangle rectProyectil = telarana[i]->CrearRectangle();
             for (int j = 0; j < enemigosMiguel.size(); j++) {
                 if (enemigosMiguel[j]->GetExistencia() && rectProyectil.IntersectsWith(enemigosMiguel[j]->CrearRectangle())) {
+                    enemigosMiguel[j]->RecibirDanio(10);
                     enemigosMiguel[j]->Ralentizar();
                     telarana[i]->SetExsistencia(false);
                     break;
@@ -292,13 +293,18 @@ public:
         enemigosMiguel.push_back(enemigo);
     }
 
-    void ActualizarEnemigosMiguel(Protagonista* protagonista) {
-        for (int i = 0; i < enemigosMiguel.size(); i++) {
+    void ActualizarEnemigosMiguel(MiguelOhara* protagonista) {
+        System::Drawing::Rectangle hitbox = protagonista->CrearRectangle();
+        hitbox.Inflate(-10, -6);
 
+        for (int i = 0; i < enemigosMiguel.size(); i++) {
             if (enemigosMiguel[i]->GetExistencia()) {
                 enemigosMiguel[i]->Perseguir(protagonista, obstaculos);
-
                 enemigosMiguel[i]->ActualizarRalentizacion();
+
+                if (enemigosMiguel[i]->CrearRectangle().IntersectsWith(hitbox)) {
+                    protagonista->RecibirDanio(DANO_ENEMIGO_MIGUEL);
+                }
             }
         }
     }

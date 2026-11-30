@@ -122,6 +122,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Creditos.cpp" />
     <ClCompile Include="PantallaPrincipal.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -131,6 +132,9 @@
     <ClInclude Include="Controladora.h" />
     <ClInclude Include="ControladoraNivelRitmo.h" />
     <ClInclude Include="ControladoraPersecucion.h" />
+    <ClInclude Include="Creditos.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Dialogos.h" />
     <ClInclude Include="Enemigo.h" />
     <ClInclude Include="EnemigoPerseguidor.h" />
@@ -187,6 +191,9 @@
     <ClInclude Include="VariablesGlobales.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Creditos.resx">
+      <DependentUpon>Creditos.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Marcador.resx">
       <DependentUpon>Marcador.h</DependentUpon>
     </EmbeddedResource>

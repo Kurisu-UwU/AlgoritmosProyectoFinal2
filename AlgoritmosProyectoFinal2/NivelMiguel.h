@@ -59,7 +59,7 @@ namespace AlgoritmosProyectoFinal2 {
 				this->DialogResult = System::Windows::Forms::DialogResult::OK;
 			}
 			else if (r == System::Windows::Forms::DialogResult::OK) {
-				miguel->SetVida(100);
+				miguel->Reaparecer();
 				IrASala(16, 100, 300);   // sala y posicion con las que empieza el nivel
 				timerJuego->Enabled = true;
 			}
@@ -230,7 +230,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->LimpiarPuertas();
 			controladora->LimpiarEnemigosMiguel();
 
-			controladora->GenerarNPC(500, 260, 40, 70, 20);
+			controladora->GenerarNPC(500, 260, 60, 70, 20);
 
 			controladora->GenerarObstaculo(0, 0, 0, 225, 1210);
 			controladora->GenerarObstaculo(0, 415, 0, 225, 450);
@@ -1492,6 +1492,7 @@ namespace AlgoritmosProyectoFinal2 {
 		}
 	}
 	private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^ e) {
+		miguel->ActualizarEstados();
 		bufferp->Graphics->DrawImage(bmpPanelControl, 0, 0, pnlDeControl->Width * 1.0, pnlDeControl->Height * 1.0);
 		if (!(novela != nullptr && novela->EstaActivo())) bufferp->Render(grp);
 		contadortiempomiguel--;
@@ -1841,9 +1842,6 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 			}
 		}
 
-		break;
-	case Keys::Space:
-		controladora->AtacarEnemigosMiguel(miguel);
 		break;
 	case Keys::F:
 		if (!teclaF) {
