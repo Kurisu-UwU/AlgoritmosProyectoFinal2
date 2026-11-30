@@ -51,7 +51,7 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(1080, 460, 0, 225, 130);
 			controladora->GenerarObstaculo(792, 460, 0, 225, 215);
 			controladora->GenerarObstaculo(0, 468, 0, 285, 435);
-
+			controladora->GenerarCofre(300, 300, 32, 32, 0, CofreAbierto(3));
 			controladora->GenerarPuerta(0, 285, 40, 183, 1, 1100, 300);
 			controladora->GenerarPuerta(1200, 0, 60, 840, 3, 60, 650);
 		}
@@ -85,6 +85,7 @@ namespace AlgoritmosProyectoFinal2 {
 			case 0: return estadocofre1; break;
 			case 1: return estadocofre2; break;
 			case 2: return estadocofre3; break;
+			case 3: return estadocofre4; break;
 			default: return false;
 			}
 		}
@@ -92,11 +93,12 @@ namespace AlgoritmosProyectoFinal2 {
 			switch (id) {
 			case 0: estadocofre1 = true; break;
 			case 1: estadocofre2 = true; break;
-			default: estadocofre3 = true; break;
+			case 2: estadocofre3 = true; break;
+			default: estadocofre4 = true; break;
 			}
 		}
 		bool PuedeEntrarSala(int sala) {
-			return sala != 3 || (estadocofre1 && estadocofre2 && estadocofre3);
+			return sala != 3 || (estadocofre1 && estadocofre2 && estadocofre3 && estadocofre4);
 		}
 		void IrASala(int sala, int px, int py) {
 			salaActual = sala;
@@ -156,6 +158,7 @@ namespace AlgoritmosProyectoFinal2 {
 				controladora->LimpiarProyectilesHorizontales();
 				IrASala(3, 60, 650);
 				timerJuego->Enabled = true;
+				puntuaciontotal += puntajeAhora;
 			}
 			else {
 				this->DialogResult = System::Windows::Forms::DialogResult::Cancel;
@@ -198,7 +201,7 @@ namespace AlgoritmosProyectoFinal2 {
 	private:
 		int salaActual = 1;
 		bool modoDebug = false;   // F2: muestra/oculta hitboxes de puertas y coordenadas
-		bool estadocofre1 = false, estadocofre2 = false, estadocofre3 = false;
+		bool estadocofre1 = false, estadocofre2 = false, estadocofre3 = false, estadocofre4 = false;
 		bool combateTerminado = false;
 		bool dialogoSpotMostrado = false;
 		bool teclaA = false, teclaD = false, teclaW = false, teclaS = false;
@@ -762,7 +765,7 @@ namespace AlgoritmosProyectoFinal2 {
 			punk->SetPY(yAnterior);
 			punk->ProtaQuieto();
 			SoltarTeclas();
-			MessageBox::Show("La puerta esta cerrada. Abre los 3 cofres primero.");
+			MessageBox::Show("La puerta esta cerrada. Abre los 4 cofres primero.");
 		}
 	}
 	private: System::Void NivelPunk_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
@@ -806,8 +809,10 @@ namespace AlgoritmosProyectoFinal2 {
 		case Keys::E: {
 			Cofre* cofre = controladora->CofreColisionando(punk);
 			if (cofre != nullptr && !cofre->GetAbierto()) {
-				if (JugarRitmo(cofre->GetId())) {
+				if (JugarRitmo(1)) {
 					cofre->SetAbierto(true);
+					puntajeAhora += puntajecofre1;
+					puntajecofre1 = 0;
 					MarcarCofre(cofre->GetId());
 				}
 			}
@@ -839,7 +844,7 @@ namespace AlgoritmosProyectoFinal2 {
 				IrASala(puerta->GetNivelDestino(), puerta->GetXDestino(), puerta->GetYDestino());
 				return;
 			}
-			MessageBox::Show("La puerta esta cerrada. Abre los 3 cofres primero.");
+			MessageBox::Show("La puerta esta cerrada. Abre los 4 cofres primero.");
 			punk->SetPX(xAnterior);
 			punk->SetPY(yAnterior);
 			return;

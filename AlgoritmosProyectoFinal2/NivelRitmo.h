@@ -157,7 +157,8 @@ namespace AlgoritmosProyectoFinal2 {
 		case Keys::S:
 			punk->PunkMoverRitmo(buffer->Graphics, 'S');
 			break;
-		case Keys::B: tecla = 'B'; if (controladora->GolpearNota(punk->CrearRectangle(), tecla) == 2) RestarVida(DANO_FALLO); break;
+		case Keys::B: tecla = 'B'; if (controladora->GolpearNota(punk->CrearRectangle(), tecla) == 2) { RestarVida(DANO_FALLO); }
+					else { puntajecofre1 += 2; } break;
 		case Keys::N: tecla = 'N'; if (controladora->GolpearNota(punk->CrearRectangle(), tecla) == 2) RestarVida(DANO_FALLO); break;
 		case Keys::M: tecla = 'M'; if (controladora->GolpearNota(punk->CrearRectangle(), tecla) == 2) RestarVida(DANO_FALLO); break;
 		default: break;
