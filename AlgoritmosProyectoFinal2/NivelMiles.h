@@ -124,8 +124,11 @@ namespace AlgoritmosProyectoFinal2 {
 			controladora->GenerarObstaculo(610, 270, 0, 480 - 270, 1220 - 610);
 			controladora->GenerarObstaculo(1032, 180, 0, 277 - 180, 1109 - 1032);
 
-			controladora->GenerarPuerta(1190, 421, 60, 840, 3, 60, 340);
+			controladora->GenerarPuerta(1190, 421, 60, 840, 6, 60, 340);
 			controladora->GenerarPlaca(948, 200, 54, 66, false, 1106, 502, 83, 104);
+		}
+		void CargarFinal() {
+			TerminarNivel(true);
 		}
 		void IrASala(int sala, int px, int py) {
 			if (sala != 1) DetenerPersecucion();
@@ -141,6 +144,7 @@ namespace AlgoritmosProyectoFinal2 {
 			case 3: CargarNivel2(); break;
 			case 4: CargarNivel3(); break;
 			case 5: CargarNivel4(); break;
+			case 6: CargarFinal(); break;
 			}
 			if (sala != 1) {
 				if (gwen->GetPersigue()) {
