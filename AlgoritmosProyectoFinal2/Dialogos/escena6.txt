@@ -4,14 +4,10 @@ Gwen Stacy|4|0|50|0|0|Pues no se, tal vez no le gritaste con suficiente fuerza
 Miguel O'hara|2|1|50|0|0|Esto es culpa tuya, tu lo trajiste aqui y lo dejaste huir
 Gwen Stacy|4|0|50|0|0|Solo dejenme hablar con el, puedo resolver esto
 Miguel O'hara|2|1|50|0|0|No, ya nos has estorvado suficiente, te prohibo seguirnos a la dimension de Miles
-Gwen Stacy|4|0|50|0|0|No puedes hacer eso, Spider Woman dile que se equivoca
-Spider Woman|7|0|50|0|0|El tiene razon, deberias quedarte aqui
+Gwen Stacy|4|0|50|0|0|No puedes hacer eso, Punk dile que se equivoca
+Spider Punk|3|0|50|0|0|....
 Gwen Stacy|4|0|50|0|0|Eso no es justo, Miles no tenia malas intenciones
-Margo Kees|6|0|50|0|0|Gwen tiene razon, Miles no sabe lo que esta haciendo
-Miguel O'hara|2|1|50|0|0|Silencio!, tu solo estas aqui para manejar la maquina transportadora
-Miguel O'hara|2|1|50|0|0|Y controlar el sistema de seguridad
-Margo Kees|6|0|50|0|0|Estoy harta de esto, Miles es inocente
-Margo Kees|6|0|50|0|0|Veamos que tan facilmente lo encuentras con tu propio sistema de seguridad en tu contra
-Miguel O'hara|2|1|50|0|0|No tengo tiempo para esto, debo ir tras Miles, tu has lo que quieras
-Miguel O'hara|2|1|50|0|0|Spider Woman, vamonos, tu me ayudaras en la busqueda
-Spider Woman|7|0|50|0|0|Bien, vamonos
+SpiderPunk|3|0|50|0|0|Gwen tiene razon, Miles no sabe lo que esta haciendo
+Miguel O'hara|2|1|50|0|0|Silencio!, tu solo estas aquí gracias a mi
+Miguel O'hara|2|1|50|0|0|Bien lo hare solo
+Miguel O'hara|2|1|50|0|0|No tengo tiempo para esto

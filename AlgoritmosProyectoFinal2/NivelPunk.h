@@ -806,7 +806,7 @@ namespace AlgoritmosProyectoFinal2 {
 		case Keys::E: {
 			Cofre* cofre = controladora->CofreColisionando(punk);
 			if (cofre != nullptr && !cofre->GetAbierto()) {
-				if (JugarRitmo(1)) {
+				if (JugarRitmo(cofre->GetId())) {
 					cofre->SetAbierto(true);
 					MarcarCofre(cofre->GetId());
 				}

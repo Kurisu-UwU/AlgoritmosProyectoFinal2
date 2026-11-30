@@ -71,7 +71,7 @@ namespace AlgoritmosProyectoFinal2 {
 			for (int i = 0; i < cuantos; i++) {
 				String^ posicion = System::Convert::ToString(i + 1)->PadLeft(2);
 				String^ nombre = gcnew String(lista[i].nombre);
-				String^ puntaje = System::Convert::ToString(lista[i].puntaje)->PadLeft(8);
+				String^ puntaje = System::Convert::ToString(puntajeAhora)->PadLeft(8);
 				texto = texto + posicion + ".  " + nombre->PadRight(20) + puntaje + "\r\n";
 			}
 			return texto;

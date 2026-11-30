@@ -654,7 +654,7 @@ namespace AlgoritmosProyectoFinal2 {
 		enemigo2 = new EnemigoPerseguidor(400, 390, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		enemigo3 = new EnemigoPerseguidor(210, 220, 2, bmpEnemigo->Width, bmpEnemigo->Height, true, 0);
 		novela = gcnew NovelaVisual(pnlTexto);
-		novela->Iniciar(19);
+		novela->Iniciar(3);
 		IrASala(1, 350, 50);
 		narrandoIntro = true;
 		pnlNarrar->Visible = true;   // solo durante la narracion; se oculta en timerJuego_Tick
@@ -694,6 +694,8 @@ namespace AlgoritmosProyectoFinal2 {
 		delete frm;
 		if (gano) {
 			this->DialogResult = System::Windows::Forms::DialogResult::OK;
+			puntajeAhora = miles->GetVida();
+			puntuaciontotal += miles->GetVida();
 		}
 		else if (r == System::Windows::Forms::DialogResult::OK) {
 			ReiniciarSala();
@@ -744,7 +746,7 @@ namespace AlgoritmosProyectoFinal2 {
 				gwen->Perseguir(miles, controladora->GetObstaculos());
 			}
 			if (!gwen->GetPersigue() && gwen->CrearRectangle().IntersectsWith(miles->CrearRectangle())) {
-				novela->Iniciar(3);
+				novela->Iniciar(4);
 				gwen->SetPersigue(true);
 			}
 			gwen->Dibujar(buffer1->Graphics, bmpGwen);

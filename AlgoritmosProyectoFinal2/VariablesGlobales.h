@@ -1,6 +1,8 @@
 #pragma once
 int tiempo = 0;
 int puntuaciontotal = 0;
+int puntajeAhora = 0;
+int contadortiempomiguel = 10001;
 
 
 char nombreJugador[20] = "";        // nombre que se registra antes de entrar a los niveles

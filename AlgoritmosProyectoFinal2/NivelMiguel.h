@@ -947,20 +947,19 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   // pnlJuego2
 			   // 
-			   this->pnlJuego2->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego2->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego2->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego2->Name = L"pnlJuego2";
-			   this->pnlJuego2->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego2->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego2->TabIndex = 3;
 			   this->pnlJuego2->Visible = false;
 			   // 
 			   // pnlTexto
 			   // 
 			   this->pnlTexto->Controls->Add(this->label4);
-			   this->pnlTexto->Location = System::Drawing::Point(16, 11);
-			   this->pnlTexto->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->pnlTexto->Location = System::Drawing::Point(12, 9);
+			   this->pnlTexto->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->pnlTexto->Name = L"pnlTexto";
-			   this->pnlTexto->Size = System::Drawing::Size(1620, 109);
+			   this->pnlTexto->Size = System::Drawing::Size(1215, 89);
 			   this->pnlTexto->TabIndex = 5;
 			   this->pnlTexto->Visible = false;
 			   // 
@@ -972,9 +971,10 @@ namespace AlgoritmosProyectoFinal2 {
 				   static_cast<System::Byte>(0)));
 			   this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)),
 				   static_cast<System::Int32>(static_cast<System::Byte>(0)));
-			   this->label4->Location = System::Drawing::Point(25, 12);
+			   this->label4->Location = System::Drawing::Point(19, 10);
+			   this->label4->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			   this->label4->Name = L"label4";
-			   this->label4->Size = System::Drawing::Size(67, 28);
+			   this->label4->Size = System::Drawing::Size(56, 23);
 			   this->label4->TabIndex = 0;
 			   this->label4->Text = L"label4";
 			   // 
@@ -984,10 +984,9 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->pnlDeControl->Controls->Add(this->lblPuntaje);
 			   this->pnlDeControl->Controls->Add(this->lblLejania);
 			   this->pnlDeControl->Controls->Add(this->lblPersonaje);
-			   this->pnlDeControl->Location = System::Drawing::Point(16, 11);
-			   this->pnlDeControl->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlDeControl->Location = System::Drawing::Point(12, 9);
 			   this->pnlDeControl->Name = L"pnlDeControl";
-			   this->pnlDeControl->Size = System::Drawing::Size(1620, 109);
+			   this->pnlDeControl->Size = System::Drawing::Size(1215, 89);
 			   this->pnlDeControl->TabIndex = 4;
 			   // 
 			   // lblVida
@@ -998,9 +997,10 @@ namespace AlgoritmosProyectoFinal2 {
 				   static_cast<System::Byte>(0)));
 			   this->lblVida->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)),
 				   static_cast<System::Int32>(static_cast<System::Byte>(0)));
-			   this->lblVida->Location = System::Drawing::Point(25, 55);
+			   this->lblVida->Location = System::Drawing::Point(19, 45);
+			   this->lblVida->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			   this->lblVida->Name = L"lblVida";
-			   this->lblVida->Size = System::Drawing::Size(75, 28);
+			   this->lblVida->Size = System::Drawing::Size(62, 23);
 			   this->lblVida->TabIndex = 4;
 			   this->lblVida->Text = L"lblVida";
 			   this->lblVida->Click += gcnew System::EventHandler(this, &NivelMiguel::label3_Click);
@@ -1013,11 +1013,13 @@ namespace AlgoritmosProyectoFinal2 {
 				   static_cast<System::Byte>(0)));
 			   this->lblPuntaje->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)),
 				   static_cast<System::Int32>(static_cast<System::Byte>(0)));
-			   this->lblPuntaje->Location = System::Drawing::Point(783, 12);
+			   this->lblPuntaje->Location = System::Drawing::Point(587, 10);
+			   this->lblPuntaje->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			   this->lblPuntaje->Name = L"lblPuntaje";
-			   this->lblPuntaje->Size = System::Drawing::Size(101, 28);
+			   this->lblPuntaje->Size = System::Drawing::Size(62, 23);
 			   this->lblPuntaje->TabIndex = 3;
-			   this->lblPuntaje->Text = L"lblPuntaje";
+			   this->lblPuntaje->Text = L"Tiempo";
+			   this->lblPuntaje->Click += gcnew System::EventHandler(this, &NivelMiguel::lblPuntaje_Click);
 			   // 
 			   // lblLejania
 			   // 
@@ -1027,9 +1029,10 @@ namespace AlgoritmosProyectoFinal2 {
 				   static_cast<System::Byte>(0)));
 			   this->lblLejania->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)),
 				   static_cast<System::Int32>(static_cast<System::Byte>(0)));
-			   this->lblLejania->Location = System::Drawing::Point(783, 55);
+			   this->lblLejania->Location = System::Drawing::Point(587, 45);
+			   this->lblLejania->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			   this->lblLejania->Name = L"lblLejania";
-			   this->lblLejania->Size = System::Drawing::Size(100, 28);
+			   this->lblLejania->Size = System::Drawing::Size(82, 23);
 			   this->lblLejania->TabIndex = 2;
 			   this->lblLejania->Text = L"lblLejania";
 			   // 
@@ -1041,233 +1044,209 @@ namespace AlgoritmosProyectoFinal2 {
 				   static_cast<System::Byte>(0)));
 			   this->lblPersonaje->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)),
 				   static_cast<System::Int32>(static_cast<System::Byte>(0)));
-			   this->lblPersonaje->Location = System::Drawing::Point(25, 12);
+			   this->lblPersonaje->Location = System::Drawing::Point(19, 10);
+			   this->lblPersonaje->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			   this->lblPersonaje->Name = L"lblPersonaje";
-			   this->lblPersonaje->Size = System::Drawing::Size(125, 28);
+			   this->lblPersonaje->Size = System::Drawing::Size(99, 23);
 			   this->lblPersonaje->TabIndex = 1;
 			   this->lblPersonaje->Text = L"lblPersonaje";
 			   // 
 			   // pnlJuego25
 			   // 
-			   this->pnlJuego25->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego25->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego25->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego25->Name = L"pnlJuego25";
-			   this->pnlJuego25->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego25->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego25->TabIndex = 5;
 			   this->pnlJuego25->Visible = false;
 			   // 
 			   // pnlJuego24
 			   // 
-			   this->pnlJuego24->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego24->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego24->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego24->Name = L"pnlJuego24";
-			   this->pnlJuego24->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego24->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego24->TabIndex = 6;
 			   this->pnlJuego24->Visible = false;
 			   // 
 			   // pnlJuego23
 			   // 
-			   this->pnlJuego23->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego23->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego23->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego23->Name = L"pnlJuego23";
-			   this->pnlJuego23->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego23->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego23->TabIndex = 7;
 			   this->pnlJuego23->Visible = false;
 			   // 
 			   // pnlJuego22
 			   // 
-			   this->pnlJuego22->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego22->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego22->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego22->Name = L"pnlJuego22";
-			   this->pnlJuego22->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego22->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego22->TabIndex = 8;
 			   this->pnlJuego22->Visible = false;
 			   // 
 			   // pnlJuego21
 			   // 
-			   this->pnlJuego21->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego21->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego21->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego21->Name = L"pnlJuego21";
-			   this->pnlJuego21->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego21->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego21->TabIndex = 9;
 			   this->pnlJuego21->Visible = false;
 			   // 
 			   // pnlJuego20
 			   // 
-			   this->pnlJuego20->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego20->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego20->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego20->Name = L"pnlJuego20";
-			   this->pnlJuego20->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego20->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego20->TabIndex = 10;
 			   this->pnlJuego20->Visible = false;
 			   // 
 			   // pnlJuego19
 			   // 
-			   this->pnlJuego19->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego19->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego19->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego19->Name = L"pnlJuego19";
-			   this->pnlJuego19->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego19->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego19->TabIndex = 11;
 			   this->pnlJuego19->Visible = false;
 			   // 
 			   // pnlJuego18
 			   // 
-			   this->pnlJuego18->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego18->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego18->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego18->Name = L"pnlJuego18";
-			   this->pnlJuego18->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego18->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego18->TabIndex = 12;
 			   this->pnlJuego18->Visible = false;
 			   // 
 			   // pnlJuego17
 			   // 
-			   this->pnlJuego17->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego17->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego17->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego17->Name = L"pnlJuego17";
-			   this->pnlJuego17->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego17->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego17->TabIndex = 13;
 			   this->pnlJuego17->Visible = false;
 			   // 
 			   // pnlJuego16
 			   // 
-			   this->pnlJuego16->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego16->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego16->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego16->Name = L"pnlJuego16";
-			   this->pnlJuego16->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego16->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego16->TabIndex = 14;
 			   // 
 			   // pnlJuego15
 			   // 
-			   this->pnlJuego15->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego15->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego15->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego15->Name = L"pnlJuego15";
-			   this->pnlJuego15->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego15->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego15->TabIndex = 15;
 			   this->pnlJuego15->Visible = false;
 			   // 
 			   // pnlJuego14
 			   // 
-			   this->pnlJuego14->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego14->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego14->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego14->Name = L"pnlJuego14";
-			   this->pnlJuego14->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego14->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego14->TabIndex = 16;
 			   this->pnlJuego14->Visible = false;
 			   // 
 			   // pnlJuego13
 			   // 
-			   this->pnlJuego13->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego13->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego13->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego13->Name = L"pnlJuego13";
-			   this->pnlJuego13->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego13->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego13->TabIndex = 17;
 			   this->pnlJuego13->Visible = false;
 			   // 
 			   // pnlJuego12
 			   // 
-			   this->pnlJuego12->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego12->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego12->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego12->Name = L"pnlJuego12";
-			   this->pnlJuego12->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego12->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego12->TabIndex = 18;
 			   this->pnlJuego12->Visible = false;
 			   // 
 			   // pnlJuego11
 			   // 
-			   this->pnlJuego11->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego11->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego11->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego11->Name = L"pnlJuego11";
-			   this->pnlJuego11->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego11->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego11->TabIndex = 19;
 			   this->pnlJuego11->Visible = false;
 			   // 
 			   // pnlJuego10
 			   // 
-			   this->pnlJuego10->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego10->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego10->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego10->Name = L"pnlJuego10";
-			   this->pnlJuego10->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego10->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego10->TabIndex = 20;
 			   this->pnlJuego10->Visible = false;
 			   // 
 			   // pnlJuego9
 			   // 
-			   this->pnlJuego9->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego9->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego9->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego9->Name = L"pnlJuego9";
-			   this->pnlJuego9->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego9->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego9->TabIndex = 21;
 			   this->pnlJuego9->Visible = false;
 			   // 
 			   // pnlJuego8
 			   // 
-			   this->pnlJuego8->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego8->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego8->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego8->Name = L"pnlJuego8";
-			   this->pnlJuego8->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego8->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego8->TabIndex = 22;
 			   this->pnlJuego8->Visible = false;
 			   // 
 			   // pnlJuego7
 			   // 
-			   this->pnlJuego7->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego7->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego7->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego7->Name = L"pnlJuego7";
-			   this->pnlJuego7->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego7->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego7->TabIndex = 23;
 			   this->pnlJuego7->Visible = false;
 			   // 
 			   // pnlJuego6
 			   // 
-			   this->pnlJuego6->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego6->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego6->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego6->Name = L"pnlJuego6";
-			   this->pnlJuego6->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego6->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego6->TabIndex = 24;
 			   this->pnlJuego6->Visible = false;
 			   // 
 			   // pnlJuego5
 			   // 
-			   this->pnlJuego5->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego5->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego5->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego5->Name = L"pnlJuego5";
-			   this->pnlJuego5->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego5->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego5->TabIndex = 25;
 			   this->pnlJuego5->Visible = false;
 			   // 
 			   // pnlJuego4
 			   // 
-			   this->pnlJuego4->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego4->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego4->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego4->Name = L"pnlJuego4";
-			   this->pnlJuego4->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego4->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego4->TabIndex = 26;
 			   this->pnlJuego4->Visible = false;
 			   // 
 			   // pnlJuego3
 			   // 
-			   this->pnlJuego3->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego3->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego3->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego3->Name = L"pnlJuego3";
-			   this->pnlJuego3->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego3->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego3->TabIndex = 27;
 			   this->pnlJuego3->Visible = false;
 			   // 
 			   // pnlJuego1
 			   // 
-			   this->pnlJuego1->Location = System::Drawing::Point(16, 121);
-			   this->pnlJuego1->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlJuego1->Location = System::Drawing::Point(12, 98);
 			   this->pnlJuego1->Name = L"pnlJuego1";
-			   this->pnlJuego1->Size = System::Drawing::Size(1620, 839);
+			   this->pnlJuego1->Size = System::Drawing::Size(1215, 682);
 			   this->pnlJuego1->TabIndex = 28;
 			   this->pnlJuego1->Visible = false;
 			   // 
 			   // pnlAnimacion
 			   // 
-			   this->pnlAnimacion->Location = System::Drawing::Point(16, 121);
-			   this->pnlAnimacion->Margin = System::Windows::Forms::Padding(4);
+			   this->pnlAnimacion->Location = System::Drawing::Point(12, 98);
 			   this->pnlAnimacion->Name = L"pnlAnimacion";
-			   this->pnlAnimacion->Size = System::Drawing::Size(1620, 839);
+			   this->pnlAnimacion->Size = System::Drawing::Size(1215, 682);
 			   this->pnlAnimacion->TabIndex = 29;
 			   this->pnlAnimacion->Visible = false;
 			   // 
@@ -1288,10 +1267,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   // NivelMiguel
 			   // 
-			   this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			   this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			   this->BackColor = System::Drawing::SystemColors::ActiveCaptionText;
-			   this->ClientSize = System::Drawing::Size(1655, 1040);
+			   this->ClientSize = System::Drawing::Size(1241, 845);
 			   this->Controls->Add(this->pnlJuego16);
 			   this->Controls->Add(this->pnlAnimacion);
 			   this->Controls->Add(this->pnlJuego1);
@@ -1320,6 +1299,7 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->Controls->Add(this->pnlJuego25);
 			   this->Controls->Add(this->pnlDeControl);
 			   this->Controls->Add(this->pnlTexto);
+			   this->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->Name = L"NivelMiguel";
 			   this->Text = L"NivelMiguel";
 			   this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &NivelMiguel::NivelMiguel_FormClosing);
@@ -1464,7 +1444,9 @@ namespace AlgoritmosProyectoFinal2 {
 		bmpSoloMiles = gcnew Bitmap("Imagenes/SoloMiles.png");
 
 		miguel = new MiguelOhara(150, 300, 64, 64, 100, 20, 20, 100, 100, 0, "Miguel", 'S', 1, 1);
+		novela->Iniciar(6);
 		IrASala(16, 150, 300);
+		contadortiempomiguel = 10001;
 
 	}
 	private: System::Void label3_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -1512,6 +1494,7 @@ namespace AlgoritmosProyectoFinal2 {
 	private: System::Void timerJuego_Tick(System::Object^ sender, System::EventArgs^ e) {
 		bufferp->Graphics->DrawImage(bmpPanelControl, 0, 0, pnlDeControl->Width * 1.0, pnlDeControl->Height * 1.0);
 		if (!(novela != nullptr && novela->EstaActivo())) bufferp->Render(grp);
+		contadortiempomiguel--;
 
 	if (pnlJuego1->Visible == true) {
 		buffer1->Graphics->DrawImage(bmpMapa2, 0, 0, pnlJuego1->Width * 1.0, pnlJuego1->Height * 1.0);
@@ -1814,8 +1797,8 @@ namespace AlgoritmosProyectoFinal2 {
 		bufferp->Render(grp);
 
 		lblVida->Text = "Vida: " + miguel->getVida();
-		lblPersonaje->Text = "Spider Punk: ";
-		lblPuntaje->Text = "Puntaje: " + 10;
+		lblPersonaje->Text = "Miguel O'hara: ";
+		lblPuntaje->Text = "Tiempo: " + contadortiempomiguel;
 		lblLejania->Text = "Lejania a Miles: ";
 		if (miguel->getVida() <= 0) { TerminarNivel(false); return; }
 
@@ -1851,8 +1834,10 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 				novela->Iniciar(10);
 			}
 			else if (salaActual == 5) {
-				novela->Iniciar(10);
-				TerminarNivel(false); return;
+				novela->Iniciar(8);
+				TerminarNivel(true); return;
+				puntajeAhora = contadortiempomiguel / 10;
+				puntuaciontotal += puntajeAhora;
 			}
 		}
 
@@ -1907,5 +1892,7 @@ private: System::Void NivelMiguel_KeyDown(System::Object^ sender, System::Window
 		if (novela != nullptr) novela->Liberar();
 		timerMovimiento->Enabled = false;
 	}
-	};
+	private: System::Void lblPuntaje_Click(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 }
