@@ -219,7 +219,7 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnMiles->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnMiles->Location = System::Drawing::Point(12, 425);
+			   this->btnMiles->Location = System::Drawing::Point(830, 29);
 			   this->btnMiles->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnMiles->Name = L"btnMiles";
 			   this->btnMiles->Size = System::Drawing::Size(201, 50);
@@ -232,7 +232,7 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnAtras->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnAtras->Location = System::Drawing::Point(910, 425);
+			   this->btnAtras->Location = System::Drawing::Point(906, 249);
 			   this->btnAtras->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnAtras->Name = L"btnAtras";
 			   this->btnAtras->Size = System::Drawing::Size(125, 50);
@@ -245,7 +245,7 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnMiguel->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnMiguel->Location = System::Drawing::Point(287, 425);
+			   this->btnMiguel->Location = System::Drawing::Point(830, 103);
 			   this->btnMiguel->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnMiguel->Name = L"btnMiguel";
 			   this->btnMiguel->Size = System::Drawing::Size(201, 50);
@@ -258,7 +258,7 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnPunk->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnPunk->Location = System::Drawing::Point(557, 425);
+			   this->btnPunk->Location = System::Drawing::Point(830, 176);
 			   this->btnPunk->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnPunk->Name = L"btnPunk";
 			   this->btnPunk->Size = System::Drawing::Size(201, 50);
@@ -273,8 +273,8 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			   this->BackColor = System::Drawing::SystemColors::ActiveCaptionText;
 			   this->ClientSize = System::Drawing::Size(1081, 517);
-			   this->Controls->Add(this->pnlPrincipal);
 			   this->Controls->Add(this->pnlPersonaje);
+			   this->Controls->Add(this->pnlPrincipal);
 			   this->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->Name = L"PantallaPrincipal";
 			   this->Text = L"PantallaPrincipal";
