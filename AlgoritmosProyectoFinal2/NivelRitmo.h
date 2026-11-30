@@ -58,6 +58,7 @@ namespace AlgoritmosProyectoFinal2 {
 		SpiderPunk* punk;
 		int tiempo = 0;
 	private: System::Windows::Forms::Label^ label1;
+	private: System::Windows::Forms::Label^ label2;
 		   static const int DANO_FALLO = 5;
 		void RestarVida(int cantidad) {
 			if (cantidad <= 0) return;
@@ -75,6 +76,7 @@ namespace AlgoritmosProyectoFinal2 {
 			this->components = (gcnew System::ComponentModel::Container());
 			this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
 			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->SuspendLayout();
 			// 
 			// timer1
@@ -84,21 +86,37 @@ namespace AlgoritmosProyectoFinal2 {
 			// label1
 			// 
 			this->label1->AutoSize = true;
-			this->label1->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->label1->BackColor = System::Drawing::SystemColors::ActiveCaptionText;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 28.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
+			this->label1->ForeColor = System::Drawing::Color::Red;
 			this->label1->Location = System::Drawing::Point(29, 24);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(615, 24);
+			this->label1->Size = System::Drawing::Size(875, 67);
 			this->label1->TabIndex = 0;
-			this->label1->Text = L"Presiona la tecla B para las notas rojas y la tecla N para las teclas amarillas";
+			this->label1->Text = L"Presiona la tecla B para las notas rojas";
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->BackColor = System::Drawing::SystemColors::ActiveCaptionText;
+			this->label2->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 28.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label2->ForeColor = System::Drawing::Color::Yellow;
+			this->label2->Location = System::Drawing::Point(29, 91);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(975, 67);
+			this->label2->TabIndex = 1;
+			this->label2->Text = L"Presiona la tecla N para las teclas amarillas";
 			// 
 			// NivelRitmo
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(1299, 708);
+			this->Controls->Add(this->label2);
 			this->Controls->Add(this->label1);
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->Name = L"NivelRitmo";
 			this->Text = L"NivelRitmo";
 			this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &NivelRitmo::NivelRitmo_FormClosing);
