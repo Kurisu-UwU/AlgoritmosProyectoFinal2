@@ -124,10 +124,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->pnlPrincipal->Controls->Add(this->btnCreditos);
 			   this->pnlPrincipal->Controls->Add(this->btnOpciones);
 			   this->pnlPrincipal->Cursor = System::Windows::Forms::Cursors::Default;
-			   this->pnlPrincipal->Location = System::Drawing::Point(13, 14);
-			   this->pnlPrincipal->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->pnlPrincipal->Location = System::Drawing::Point(10, 11);
+			   this->pnlPrincipal->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->pnlPrincipal->Name = L"pnlPrincipal";
-			   this->pnlPrincipal->Size = System::Drawing::Size(1405, 484);
+			   this->pnlPrincipal->Size = System::Drawing::Size(1054, 499);
 			   this->pnlPrincipal->TabIndex = 4;
 			   this->pnlPrincipal->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &PantallaPrincipal::pnlPrincipal_Paint);
 			   // 
@@ -138,9 +138,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->label1->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 28.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
 			   this->label1->ForeColor = System::Drawing::Color::Lime;
-			   this->label1->Location = System::Drawing::Point(24, 17);
+			   this->label1->Location = System::Drawing::Point(18, 14);
+			   this->label1->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
 			   this->label1->Name = L"label1";
-			   this->label1->Size = System::Drawing::Size(456, 65);
+			   this->label1->Size = System::Drawing::Size(367, 53);
 			   this->label1->TabIndex = 4;
 			   this->label1->Text = L"SPIDER JOURNEY";
 			   // 
@@ -149,10 +150,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->btnJugar->BackColor = System::Drawing::SystemColors::HotTrack;
 			   this->btnJugar->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnJugar->Location = System::Drawing::Point(1053, 34);
-			   this->btnJugar->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnJugar->Location = System::Drawing::Point(790, 28);
+			   this->btnJugar->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnJugar->Name = L"btnJugar";
-			   this->btnJugar->Size = System::Drawing::Size(268, 62);
+			   this->btnJugar->Size = System::Drawing::Size(201, 50);
 			   this->btnJugar->TabIndex = 0;
 			   this->btnJugar->Text = L"JUGAR";
 			   this->btnJugar->UseVisualStyleBackColor = false;
@@ -163,10 +164,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->btnSalir->BackColor = System::Drawing::SystemColors::HotTrack;
 			   this->btnSalir->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnSalir->Location = System::Drawing::Point(1053, 305);
-			   this->btnSalir->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnSalir->Location = System::Drawing::Point(790, 248);
+			   this->btnSalir->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnSalir->Name = L"btnSalir";
-			   this->btnSalir->Size = System::Drawing::Size(268, 62);
+			   this->btnSalir->Size = System::Drawing::Size(201, 50);
 			   this->btnSalir->TabIndex = 3;
 			   this->btnSalir->Text = L"SALIR";
 			   this->btnSalir->UseVisualStyleBackColor = false;
@@ -177,10 +178,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->btnCreditos->BackColor = System::Drawing::SystemColors::HotTrack;
 			   this->btnCreditos->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnCreditos->Location = System::Drawing::Point(1053, 126);
-			   this->btnCreditos->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnCreditos->Location = System::Drawing::Point(790, 102);
+			   this->btnCreditos->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnCreditos->Name = L"btnCreditos";
-			   this->btnCreditos->Size = System::Drawing::Size(268, 62);
+			   this->btnCreditos->Size = System::Drawing::Size(201, 50);
 			   this->btnCreditos->TabIndex = 1;
 			   this->btnCreditos->Text = L"CRÉDITOS";
 			   this->btnCreditos->UseVisualStyleBackColor = false;
@@ -191,10 +192,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->btnOpciones->BackColor = System::Drawing::SystemColors::HotTrack;
 			   this->btnOpciones->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnOpciones->Location = System::Drawing::Point(1053, 215);
-			   this->btnOpciones->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnOpciones->Location = System::Drawing::Point(790, 175);
+			   this->btnOpciones->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnOpciones->Name = L"btnOpciones";
-			   this->btnOpciones->Size = System::Drawing::Size(268, 62);
+			   this->btnOpciones->Size = System::Drawing::Size(201, 50);
 			   this->btnOpciones->TabIndex = 2;
 			   this->btnOpciones->Text = L"RANKING";
 			   this->btnOpciones->UseVisualStyleBackColor = false;
@@ -206,10 +207,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   this->pnlPersonaje->Controls->Add(this->btnAtras);
 			   this->pnlPersonaje->Controls->Add(this->btnMiguel);
 			   this->pnlPersonaje->Controls->Add(this->btnPunk);
-			   this->pnlPersonaje->Location = System::Drawing::Point(13, 12);
-			   this->pnlPersonaje->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->pnlPersonaje->Location = System::Drawing::Point(10, 10);
+			   this->pnlPersonaje->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->pnlPersonaje->Name = L"pnlPersonaje";
-			   this->pnlPersonaje->Size = System::Drawing::Size(1405, 487);
+			   this->pnlPersonaje->Size = System::Drawing::Size(1054, 500);
 			   this->pnlPersonaje->TabIndex = 5;
 			   this->pnlPersonaje->Visible = false;
 			   this->pnlPersonaje->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &PantallaPrincipal::pnlPersonaje_Paint);
@@ -218,10 +219,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnMiles->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnMiles->Location = System::Drawing::Point(100, 300);
-			   this->btnMiles->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnMiles->Location = System::Drawing::Point(12, 425);
+			   this->btnMiles->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnMiles->Name = L"btnMiles";
-			   this->btnMiles->Size = System::Drawing::Size(268, 62);
+			   this->btnMiles->Size = System::Drawing::Size(201, 50);
 			   this->btnMiles->TabIndex = 0;
 			   this->btnMiles->Text = L"MILES MORALES";
 			   this->btnMiles->UseVisualStyleBackColor = true;
@@ -231,10 +232,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnAtras->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnAtras->Location = System::Drawing::Point(1200, 300);
-			   this->btnAtras->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnAtras->Location = System::Drawing::Point(910, 425);
+			   this->btnAtras->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnAtras->Name = L"btnAtras";
-			   this->btnAtras->Size = System::Drawing::Size(167, 62);
+			   this->btnAtras->Size = System::Drawing::Size(125, 50);
 			   this->btnAtras->TabIndex = 3;
 			   this->btnAtras->Text = L"ATRÁS";
 			   this->btnAtras->UseVisualStyleBackColor = true;
@@ -244,10 +245,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnMiguel->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnMiguel->Location = System::Drawing::Point(451, 300);
-			   this->btnMiguel->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnMiguel->Location = System::Drawing::Point(287, 425);
+			   this->btnMiguel->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnMiguel->Name = L"btnMiguel";
-			   this->btnMiguel->Size = System::Drawing::Size(268, 62);
+			   this->btnMiguel->Size = System::Drawing::Size(201, 50);
 			   this->btnMiguel->TabIndex = 1;
 			   this->btnMiguel->Text = L"MIGUEL O\'HARA";
 			   this->btnMiguel->UseVisualStyleBackColor = true;
@@ -257,10 +258,10 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   this->btnPunk->Font = (gcnew System::Drawing::Font(L"Comic Sans MS", 15, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				   static_cast<System::Byte>(0)));
-			   this->btnPunk->Location = System::Drawing::Point(800, 300);
-			   this->btnPunk->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->btnPunk->Location = System::Drawing::Point(557, 425);
+			   this->btnPunk->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->btnPunk->Name = L"btnPunk";
-			   this->btnPunk->Size = System::Drawing::Size(268, 62);
+			   this->btnPunk->Size = System::Drawing::Size(201, 50);
 			   this->btnPunk->TabIndex = 2;
 			   this->btnPunk->Text = L"SPIDER PUNK";
 			   this->btnPunk->UseVisualStyleBackColor = true;
@@ -268,13 +269,13 @@ namespace AlgoritmosProyectoFinal2 {
 			   // 
 			   // PantallaPrincipal
 			   // 
-			   this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			   this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			   this->BackColor = System::Drawing::SystemColors::ActiveCaptionText;
-			   this->ClientSize = System::Drawing::Size(1441, 511);
+			   this->ClientSize = System::Drawing::Size(1081, 517);
 			   this->Controls->Add(this->pnlPrincipal);
 			   this->Controls->Add(this->pnlPersonaje);
-			   this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			   this->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
 			   this->Name = L"PantallaPrincipal";
 			   this->Text = L"PantallaPrincipal";
 			   this->Load += gcnew System::EventHandler(this, &PantallaPrincipal::PantallaPrincipal_Load);
@@ -314,7 +315,7 @@ namespace AlgoritmosProyectoFinal2 {
 		spacep = BufferedGraphicsManager::Current;
 		bufferp = spacep->Allocate(grp, pnlPersonaje->ClientRectangle);
 
-		bmpPersonaje = gcnew Bitmap("Imagenes/PantallaPersonajes.png");
+		bmpPersonaje = gcnew Bitmap("Imagenes/PantallaPersonajes.jpeg");
 
 		this->KeyPreview = true;   // PRUEBA: para el atajo F12 (borrar junto con PantallaPrincipal_KeyDown al terminar)
 		this->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &PantallaPrincipal::PantallaPrincipal_KeyDown);
