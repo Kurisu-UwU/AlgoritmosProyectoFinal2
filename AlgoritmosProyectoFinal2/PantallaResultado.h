@@ -29,7 +29,7 @@ namespace AlgoritmosProyectoFinal2 {
 			mensaje = texto;
 			tickApertura = Environment::TickCount;
 
-			//this->ClientSize = System::Drawing::Size(1000, 640);
+			this->ClientSize = System::Drawing::Size(1000, 640);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
 			this->StartPosition = FormStartPosition::CenterParent;
 			this->BackColor = Color::FromArgb(12, 12, 28);
@@ -103,7 +103,9 @@ namespace AlgoritmosProyectoFinal2 {
 		// 
 		// PantallaResultado
 		// 
-		this->ClientSize = System::Drawing::Size(813, 660);
+		this->ClientSize = System::Drawing::Size(984, 601);
+		this->MaximizeBox = false;
+		this->MinimizeBox = false;
 		this->Name = L"PantallaResultado";
 		this->Text = L"Resultado";
 		this->Load += gcnew System::EventHandler(this, &PantallaResultado::PantallaResultado_Load);
